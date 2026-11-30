@@ -1,8 +1,5 @@
-"use client";
-
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import classes from "./clientslider.module.css";
-import { useEffect, useRef, useState } from "react";
 
 import Indihood from "../../../assets/logos/indihood_logo.png";
 import avanti from "../../../assets/logos/avanti.png";
@@ -27,28 +24,35 @@ import panther       from "../../../assets/logos/panther.png";
 import prompto       from "../../../assets/logos/prompto.png";
 import solidNetworks from "../../../assets/logos/Solid-Networks.png";
 
-const clientLogos = [
-  { id: 1, src: connectWorks, alt: "Connect Works" },
-  { id: 2, src: notebene, alt: "Notebene" },
+type ClientLogo = {
+  id: number;
+  src: StaticImageData;
+  alt: string;
+  lightOnDark?: boolean;
+};
+
+const clientLogos: ClientLogo[] = [
+  { id: 2, src: notebene, alt: "Notebene", lightOnDark: true },
   { id: 3, src: simplifyMoney, alt: "Simplify Money" },
   { id: 4, src: auxo, alt: "Auxo" },
   { id: 5, src: Indihood, alt: "Indihood" },
   { id: 6, src: avanti, alt: "Avanti" },
-  { id: 7, src: aol, alt: "AOL" },
+  { id: 7, src: aol, alt: "AOL", lightOnDark: true },
+  { id: 1, src: connectWorks, alt: "Connect Works", lightOnDark: true },
   { id: 8, src: redblocktree, alt: "RedBlockTree" },
   { id: 9, src: stabilitas, alt: "Stabilitas" },
   { id: 10, src: tokopedia, alt: "Tokopedia" },
   { id: 11, src: venzi,         alt: "Venzi" },
   // ── New logos ──
   { id: 12, src: akyrian,       alt: "Akyrian" },
-  { id: 13, src: alienvault,    alt: "Alienvault" },
-  { id: 14, src: arcitecto,     alt: "Arcitecto" },
+  { id: 13, src: alienvault,    alt: "Alienvault", lightOnDark: true },
+  { id: 14, src: arcitecto,     alt: "Arcitecto", lightOnDark: true },
   { id: 15, src: aroundMedia,   alt: "Around Media" }, 
-  { id: 16, src: doxa,          alt: "Doxa" },
+  { id: 16, src: doxa,          alt: "Doxa", lightOnDark: true },
   { id: 17, src: foraTravel,    alt: "FORA Travel" },
-  { id: 18, src: iqHive,        alt: "IQ-Hive" },
-  { id: 19, src: panther,       alt: "Panther" },
-  { id: 20, src: prompto,       alt: "Prompto" },
+  { id: 18, src: iqHive,        alt: "IQ-Hive", lightOnDark: true },
+  { id: 19, src: panther,       alt: "Panther", lightOnDark: true },
+  { id: 20, src: prompto,       alt: "Prompto", lightOnDark: true },
   { id: 22, src: solidNetworks, alt: "Solid State Networks" },
 ];
 
@@ -57,102 +61,35 @@ type ClientSliderProps = {
 };
 
 export default function ClientSlider({ heading }: ClientSliderProps) {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const marqueeRef = useRef<HTMLDivElement>(null);
-  const [position, setPosition] = useState(0);
-  const [step, setStep] = useState(0);
-  const [maxPosition, setMaxPosition] = useState(0);
-
-  useEffect(() => {
-    const updateMeasurements = () => {
-      const marquee = marqueeRef.current;
-      const track = trackRef.current;
-      const cards = track?.children;
-
-      if (!marquee || !track || !cards?.length) return;
-
-      const firstCard = cards[0] as HTMLElement;
-      const secondCard = cards[1] as HTMLElement | undefined;
-      const nextStep = secondCard
-        ? secondCard.offsetLeft - firstCard.offsetLeft
-        : firstCard.offsetWidth;
-      const nextMaxPosition = Math.max(0, track.scrollWidth - marquee.clientWidth);
-
-      setStep((current) => (current === nextStep ? current : nextStep));
-      setMaxPosition((current) =>
-        current === nextMaxPosition ? current : nextMaxPosition,
-      );
-      setPosition((current) => Math.min(current, nextMaxPosition));
-    };
-
-    const resizeObserver = new ResizeObserver(updateMeasurements);
-    if (marqueeRef.current) resizeObserver.observe(marqueeRef.current);
-    if (trackRef.current) resizeObserver.observe(trackRef.current);
-
-    updateMeasurements();
-    const animationFrame = window.requestAnimationFrame(updateMeasurements);
-
-    return () => {
-      window.cancelAnimationFrame(animationFrame);
-      resizeObserver.disconnect();
-    };
-  }, []);
-
-  const slide = (dir: "left" | "right") => {
-    setPosition((current) => {
-      const nextPosition = dir === "right" ? current + step : current - step;
-      return Math.max(0, Math.min(nextPosition, maxPosition));
-    });
-  };
-
-  const isBeginning = position <= 0;
-  const isEnd = position >= maxPosition - 1;
   return (
-  <section className={classes.wrapper}>
-    <div className={classes.container}>
-      <h4 className={classes.heading}>
-        {heading}
-      </h4>
-    </div>
+    <section className={classes.wrapper} aria-label="Client logos">
+      <div className={classes.container}>
+        <h4 className={classes.heading}>{heading}</h4>
 
-    <div className={classes.sliderContainer}>
-      {/* Left Arrow */}
-      <button
-        className={classes.arrowBtn}
-        onClick={() => slide("left")}
-        disabled={isBeginning}
-        aria-label="Previous client logos"
-      >
-        ‹
-      </button>
-
-      <div className={classes.marquee} ref={marqueeRef}>
-        <div
-          ref={trackRef}
-          className={classes.track}
-          style={{ transform: `translateX(-${position}px)` }}
-        >
-          {clientLogos.map((logo) => (
-            <div
-              key={logo.id}
-              className={classes.logoCard}
-            >
-              <Image src={logo.src} alt={logo.alt} width={180} height={60} className={classes.logo} />
-            </div>
-          ))}
+        <div className={classes.marquee}>
+          <div className={classes.track}>
+            {[false, true].map((isDuplicate) => (
+              <div
+                key={isDuplicate ? "duplicate" : "original"}
+                className={classes.logoGroup}
+                aria-hidden={isDuplicate || undefined}
+              >
+                {clientLogos.map((logo) => (
+                  <div key={`${isDuplicate ? "duplicate" : "original"}-${logo.id}`} className={classes.logoCard}>
+                    <Image
+                      src={logo.src}
+                      alt={logo.alt}
+                      width={180}
+                      height={70}
+                      className={`${classes.logo} ${logo.lightOnDark ? classes.lightOnDark : ""}`}
+                    />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
-
-      {/* Right Arrow */}
-      <button
-        className={classes.arrowBtn}
-        onClick={() => slide("right")}
-        disabled={isEnd}
-        aria-label="Next client logos"
-      >
-        ›
-      </button>
-    </div>
-  </section>
-);
+    </section>
+  );
 }
