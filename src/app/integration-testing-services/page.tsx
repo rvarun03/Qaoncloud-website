@@ -331,9 +331,9 @@ export default function page() {
           />
           <ContentWrapper>
             <Banner
-              title="Bugs caught before users catch them"
+              title="Your services work alone. We make sure they work together."
               
-              description="Start with a focused pilot and you’ll see the difference in your first release cycle."
+              description="Start with a focused pilot on your highest-risk integration chain. You'll see the difference in your defect numbers within the first release cycle."
               ctaLabel="Talk To An Expert"
               ctaHref="/Contact-us"
               decorativeImage="/Images/Footer/HomePage.png"

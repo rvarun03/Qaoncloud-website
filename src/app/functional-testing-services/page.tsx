@@ -85,8 +85,6 @@ const mistakesData = {
   description: (
     <>
       You built the feature. It passed code review. It looked great in staging. Then a user hit an edge case no one thought of, and your support queue caught fire.
-      
-      of, and your support queue caught fire.
     </>
   ),
   cards: [
@@ -327,13 +325,16 @@ export default function page() {
               { question: "Do you do both manual and automated testing? ", answer: "Yes. AI-powered automation for intelligent test design and high-coverage execution. Manual exploratory testing for edge cases, business logic, and the things that require human judgment." },
               { question: "How do you measure success?", answer: "Escaped defect rate, production bug counts, defect density by module, and coverage against critical user flows. Not timesheets — the metrics that tell you whether testing is actually working." },
               { question: 'How quickly can you start? ', answer: "Most teams are up and running within 2–3 weeks. You'll see measurable improvement in your first month." },
+              { question: "What tools do you work with?", answer: "We integrate with your existing stack — Jira, TestRail, Zephyr, GitHub, or whatever you use. We adapt to you." },
+              { question: "How does pricing work?", answer: "Based on scope and outcomes — product complexity, number of critical flows, release cadence. Not headcount. Book a discovery call and we'll give you a real number." },
+          
             ]}
           />
           <ContentWrapper>
             <Banner
-              title="Bugs caught before users catch them"
+              title="Fewer bugs in production. Prove it in your metrics."
               
-              description="Start with a focused pilot and you’ll see the difference in your first release cycle."
+              description="Start with a focused pilot on your highest-risk flows. You'll see the difference in your defect numbers within the first release cycle."
               ctaLabel="Talk To An Expert"
               ctaHref="/Contact-us"
               decorativeImage="/Images/Footer/HomePage.png"

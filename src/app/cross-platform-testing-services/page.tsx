@@ -331,9 +331,9 @@ export default function page() {
           />
           <ContentWrapper>
             <Banner
-              title="Bugs caught before users catch them"
+              title="One product. Every platform. Same experience."
               
-              description="Start with a focused pilot and you’ll see the difference in your first release cycle."
+              description="Start with a focused pilot on your highest-risk platform — the one generating the most user complaints. You'll see the difference in your support queue within the first month."
               ctaLabel="Talk To An Expert"
               ctaHref="/Contact-us"
               decorativeImage="/Images/Footer/HomePage.png"

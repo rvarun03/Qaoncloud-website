@@ -332,9 +332,9 @@ export default function page() {
           />
           <ContentWrapper>
             <Banner
-              title="Bugs caught before users catch them"
+              title="New code ships. Nothing breaks."
               
-              description="Start with a focused pilot and you’ll see the difference in your first release cycle."
+              description="Start with a focused pilot on your highest-risk release cycle. You'll see the difference in your regression numbers within the first month."
               ctaLabel="Talk To An Expert"
               ctaHref="/Contact-us"
               decorativeImage="/Images/Footer/HomePage.png"

@@ -292,8 +292,8 @@ export default function page() {
           <ContentWrapper>
             
            <StepSection
-              title="How we design and execute "
-              highlight="functional tests"
+              title="How we test across "
+              highlight="browsers and devices"
               steps={functionalTestingSteps}
             />
             </ContentWrapper>
@@ -332,9 +332,9 @@ export default function page() {
           />
           <ContentWrapper>
             <Banner
-              title="Bugs caught before users catch them"
+              title="Same product. Every browser. No surprises."
               
-              description="Start with a focused pilot and you’ll see the difference in your first release cycle."
+              description="Start with a focused pilot on your highest-traffic pages and the browsers your users actually use. You'll see the difference in your support queue within the first sprint."
               ctaLabel="Talk To An Expert"
               ctaHref="/Contact-us"
               decorativeImage="/Images/Footer/HomePage.png"
