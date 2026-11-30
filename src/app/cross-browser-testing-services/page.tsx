@@ -268,7 +268,7 @@ export default function page() {
                 
 
               }
-              imageSrc="/Images/FunctionalTesting/FunctionalTesting-Banner.png"
+              imageSrc="/Images/CrossBrowserTesting/CrossBrowserTesting.png"
               imageAlt="FinTech Card"
               secondaryButtonText="See How We Work"
               secondaryButtonHref="/How-we-work"
