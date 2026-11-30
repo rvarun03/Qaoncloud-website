@@ -1,4 +1,5 @@
 import type { CaseStudy } from '@/components/FunctionalTesting/CaseStudiesSection/types';
+import { Cross } from 'lucide-react';
 
 export const functionalTestingCaseStudies: CaseStudy[] = [
   {
@@ -36,6 +37,26 @@ export const functionalTestingCaseStudies: CaseStudy[] = [
         'Detected a billing API schema change 48 hours before it would have broken subscription renewals.',
         'Third-party integration incidents reduced from ~4/month to under 1/month.',
         'Mean time to detect third-party issues: from post-incident to pre-incident.',
+      ],
+    },
+  },
+  {
+    id: 'e-commerce-platform',
+    title: 'E-Commerce Platform — ',
+    highlightedText: 'Microservices integration coverage from 12% to 94%',
+    context:
+      '18 microservices. Each team tested their own service. Nobody tested how they talked to each other. Integration bugs showed up in production every other release.',
+    whatWeDid:
+      'AI mapped the dependency graph across all 18 services. Identified 160+ untested integration points. Built risk-weighted test scenarios focused on order flow, inventory sync, pricing engine, and payment processing — the chains that carry the most revenue risk. Change impact analysis triggered targeted integration tests per deployment.',
+    outcome: {
+      label: 'Outcome',
+      value: '12% → 94%',
+      description: 'integration coverage',
+      highlights: [
+        'Integration coverage: 12% → 94% across critical service boundaries',
+        'Integration defects in production dropped 67% in three months',
+        'Cross-service regression bugs caught pre-release instead of post-release'
+
       ],
     },
   },

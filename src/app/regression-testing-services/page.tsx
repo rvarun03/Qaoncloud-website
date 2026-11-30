@@ -18,7 +18,7 @@ import StepSection, { FlowIcon, type ServiceStep } from '@/components/Services/S
 import WhatYouGetSection, { type FunctionalTestingDeliverable } from '@/components/FunctionalTesting/WhatYouGetSection/WhatYouGetSection'
 import AiTestingEffectivenessSection, { type AiTestingCapability } from '@/components/FunctionalTesting/AiTestingEffectivenessSection/AiTestingEffectivenessSection'
 import CaseStudiesSection from '@/components/FunctionalTesting/CaseStudiesSection/CaseStudiesSection'
-import { functionalTestingCaseStudies } from '@/data/functionalTestingCaseStudies'
+import { functionalTestingCaseStudies } from '@/data/integrationTestingCaseStudies'
 
 const pageTitle = "Regression Testing Services | QAonCloud";
 const pageDescription =
