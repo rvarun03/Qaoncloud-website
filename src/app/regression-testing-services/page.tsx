@@ -302,7 +302,13 @@ export default function page() {
           </ContentWrapper>
           <SectionDivider />
           <ContentWrapper>
-            <AiTestingEffectivenessSection capabilities={aiTestingCapabilities} />
+            <AiTestingEffectivenessSection
+              title="How"
+              highlight="AI"
+              trailingText="makes regression testing more effective"
+              description="AI doesn't just re-run old tests. It figures out which ones your release actually needs."
+              capabilities={aiTestingCapabilities}
+            />
           </ContentWrapper>
           <SectionDivider />
            <ContentWrapper>

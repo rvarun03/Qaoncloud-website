@@ -20,9 +20,9 @@ import AiTestingEffectivenessSection, { type AiTestingCapability } from '@/compo
 import CaseStudiesSection from '@/components/FunctionalTesting/CaseStudiesSection/CaseStudiesSection'
 import { crossbrowserTestingCaseStudies } from '@/data/crossbrowserTestingCaseStudies'
 
-const pageTitle = "Functional Testing Services | QAonCloud";
+const pageTitle = "Cross Browser Testing Services | QAonCloud";
 const pageDescription =
-  "QAonCloud's functional testing catches what manual QA misses. AI-powered test intelligence. Fewer escaped defects. Measurable outcomes.";
+  "QAonCloud's AI-powered cross browser testing catches the visual and functional inconsistencies your users see but your team doesn't. Every browser. Every device. Every breakpoint.";
 const socialTitle = pageTitle.endsWith(" | QAonCloud") ? pageTitle : `${pageTitle} | QAonCloud`;
 
 export const metadata = {
@@ -303,7 +303,13 @@ export default function page() {
           </ContentWrapper>
           <SectionDivider />
           <ContentWrapper>
-            <AiTestingEffectivenessSection capabilities={aiTestingCapabilities} />
+            <AiTestingEffectivenessSection
+              title="How"
+              highlight="AI"
+              trailingText="makes cross browser testing more effective"
+              description="AI doesn't just open your app in more browsers. It knows which browsers, which pages, and which elements to watch."
+              capabilities={aiTestingCapabilities}
+            />
           </ContentWrapper>
           <SectionDivider />
            <ContentWrapper>

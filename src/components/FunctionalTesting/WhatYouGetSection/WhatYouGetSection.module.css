@@ -40,7 +40,7 @@
   position: relative;
   display: flex;
   min-width: 0;
-  min-height: 12.5rem;
+  min-height: 13.5rem;
   padding: 1.875rem;
   overflow: hidden;
   border: 1px solid #292929;
@@ -85,15 +85,16 @@
 
 .card p {
   margin-top: 1rem;
+  max-width: 100%;
 }
 
 .artwork {
   position: absolute;
   z-index: 1;
-  right: -0.5rem;
-  bottom: -4.5rem;
-  width: 13rem;
-  height: 13rem;
+  right: -1.5rem;
+  bottom: -3.5rem;
+  width: 11rem;
+  height: 11rem;
   pointer-events: none;
 }
 
@@ -104,12 +105,12 @@
 @media (max-width: 1300px) {
   .artwork {
     bottom: -3rem;
-    width: 10rem;
+    width: 9rem;
     height: 10rem;
   }
 }
 
-@media (max-width: 800px) {
+@media (max-width: 900px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -124,7 +125,7 @@
   }
 
   .cardWithArtwork .cardContent {
-    max-width: 72%;
+    max-width: 100%;
   }
 
   .artwork {
@@ -134,7 +135,11 @@
     height: 10rem;
   }
 }
-
+@media (max-width: 900px) {
+  .artwork {
+    display: none;
+  }
+}
 @media (max-width: 440px) {
   .cardWithArtwork .cardContent {
     max-width: 100%;

@@ -302,7 +302,13 @@ export default function page() {
           </ContentWrapper>
           <SectionDivider />
           <ContentWrapper>
-            <AiTestingEffectivenessSection capabilities={aiTestingCapabilities} />
+            <AiTestingEffectivenessSection
+              title="How"
+              highlight="AI"
+              trailingText="makes integration testing more effective"
+              description="AI doesn't just call your endpoints. It understands how your systems depend on each other."
+              capabilities={aiTestingCapabilities}
+            />
           </ContentWrapper>
           <SectionDivider />
            <ContentWrapper>

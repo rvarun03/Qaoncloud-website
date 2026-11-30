@@ -304,7 +304,13 @@ export default function page() {
           </ContentWrapper>
           <SectionDivider />
           <ContentWrapper>
-            <AiTestingEffectivenessSection capabilities={aiTestingCapabilities} />
+            <AiTestingEffectivenessSection
+              title="How"
+              highlight="AI"
+              trailingText="makes testing more effective"
+              description="AI doesn't just run tests. It decides what to test, and why."
+              capabilities={aiTestingCapabilities}
+            />
           </ContentWrapper>
           <SectionDivider />
            <ContentWrapper>

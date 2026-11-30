@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import SectionHeader from "@/components/Common/SectionHeader/SectionHeader";
 import styles from "./AiTestingEffectivenessSection.module.css";
 
@@ -9,18 +10,27 @@ export type AiTestingCapability = {
 
 type AiTestingEffectivenessSectionProps = {
   capabilities: AiTestingCapability[];
+  title: string;
+  highlight?: string;
+  trailingText?: string;
+  description?: ReactNode;
 };
 
 export default function AiTestingEffectivenessSection({
   capabilities,
+  title,
+  highlight,
+  trailingText,
+  description,
 }: AiTestingEffectivenessSectionProps) {
   return (
-    <section className={styles.section} aria-label="How AI makes testing more effective">
+    <section className={styles.section} aria-label={`${title} ${highlight ?? ""} ${trailingText ?? ""}`.trim()}>
       <div className={styles.header}>
         <SectionHeader
-          title="How"
-          highlight="AI"
-          trailingText="makes testing more effective"
+          title={title}
+          highlight={highlight}
+          trailingText={trailingText}
+          description={description}
         />
       </div>
       <div className={styles.grid}>
