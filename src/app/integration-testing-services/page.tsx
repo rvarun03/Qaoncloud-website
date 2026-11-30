@@ -80,30 +80,28 @@ const finTechData = {
 };
 
 const mistakesData = {
-  title: "Your features work in a demo. Do they work  ",
-  highlight: "in production?",
+  title: "Your units pass. Your ",
+  highlight: "integrations fail.",
   description: (
     <>
-      You built the feature. It passed code review. It looked great in staging. Then a user hit an edge case no one thought of, and your support queue caught fire.
-      
-      of, and your support queue caught fire.
+      Every service works in isolation. Unit tests are green. Then two systems talk to each other in production and something breaks quietly — bad data, wrong status codes, timeouts nobody accounted for.
     </>
   ),
   cards: [
-    { title: "Coverage is shallow", description: "You're testing the happy path and calling it done. Real users don't follow the happy path. They enter unexpected inputs, skip steps, and use your product in ways no one planned for. Without AI analysing where defects actually cluster, you're guessing what to test." },
-    { title: "Engineers are testing their own code", description: `That's like proofreading your own essay. They'll miss what they expect to see. And every hour they spend testing is an hour they're not shipping.` },
-    { title: "Test cases are stale", description: "Requirements changed mid-sprint. Features evolved. Your test cases still reflect what the product looked like three months ago. Stale tests give you false confidence — and real production bugs." },
+    { title: "APIs tested in isolation, not in context", description: "Single-endpoint checks miss failures that happen in sequences — where one response becomes invalid input for the next call and breaks downstream flows." },
+    { title: "Third-party dependencies are a black box", description: `Payment gateways, identity providers, CRMs, and rate limits shift without warning — leaving you to discover field or format changes from users instead of tests.` },
+    { title: "Integration bugs are hard to reproduce & unowned", description: "Timing, state, and handoffs between frontend, backend, and external services create hard-to-reproduce bugs when cross-system contracts lack clear ownership." },
   ],
 }
 
 const releaseRegulationsData = {
-  title: "AI-powered functional testing.  ",
-  highlight: "Outcomes, not effort",
-  description: `We don't sell you hours or headcount: We commit to outcomes — fewer escaped defects, higher coverage across critical flows, and production stability you can measure.`,
+  title: "AI-powered integration and API testing.  ",
+  highlight: "Test the gaps, not just the pieces.",
+  description: `We test how your systems interact across APIs, data flows, and third-party dependencies — mapping risk and targeting test scenarios where failures are most likely.`,
   cards: [
-    { title: "AI at the test design layer, not just execution", description: "Most testing tools automate execution — running the same scripts, just faster. We use AI where it actually matters: deciding what to test and why. Our models analyse your application, your defect history, and your code changes to generate test cases targeting the areas most likely to break." },
-    { title: "Coverage that's measured, not assumed", description: "We map every critical user flow and track coverage against it. Not lines of code — real user paths. You'll know exactly which flows are tested, where gaps exist, and where bugs are most likely to escape." },
-    { title: "Results you can see in your defect metrics", description: "Escaped defect rate. Production bug counts. Coverage percentages. The metrics that actually tell you whether testing is working — not timesheets." },
+    { title: "AI maps your integration surface", description: "Our AI analyses API contracts, service dependencies, and data flows to build a complete map of endpoints, handoffs, and high-risk integration points." },
+    { title: "Contract & dependency validation", description: "We validate request/response schemas, status codes, and error handling while AI monitors third-party API shifts before breaking changes hit production." },
+    { title: "Outcomes you can measure", description: "Integration defect rate, API failures caught pre-release, and third-party incidents prevented — showing systems work together, not just return 200." },
   ],
 }
 
@@ -180,25 +178,25 @@ const functionalTestingSteps: ServiceStep[] = [
 
 const functionalTestingDeliverables: FunctionalTestingDeliverable[] = [
   {
-    title: 'Cross platform test suite',
-    description: 'AI-generated scenarios covering feature parity, data sync, platform-specific behaviour, and device-OS combinations. Weighted by your actual install base.',
+    title: 'Integration test suite',
+    description: 'AI-generated, risk-weighted test scenarios covering API contracts, service interactions, data flows, and third-party dependencies. Traceable to the integration point it protects.',
     imageSrc: '/Images/FunctionalTesting/WhatYouGet/TestCases.png',
     tone: 'dark',
   },
   {
-    title: 'Platform parity reports',
-    description: 'Feature-by-feature comparison across platforms. Where behaviour is consistent. Where it diverges. Prioritised by user impact.',
+    title: 'API contract validation reports',
+    description: 'Schema mismatches, missing fields, unexpected status codes, error handling gaps. Caught before deployment, not after.',
     imageSrc: '/Images/FunctionalTesting/WhatYouGet/BugReports_Matched.png',
     tone: 'dark',
   },
   {
-    title: 'Cross platform bug reports ',
-    description: 'Exact platform, device, OS version, reproduction steps, and root cause. Your team can fix without spending hours reproducing.',
+    title: 'Integration bug reports',
+    description: 'Exact reproduction steps across services, request/response payloads, environment details, and root cause analysis. Your engineers can fix without guesswork.',
     tone: 'blue',
   },
   {
-    title: 'Outcome dashboards ',
-    description: 'Platform-specific defect rate, parity gaps by feature, cross platform regression trends, and device coverage by user impact tier.',
+    title: 'Outcome reports ',
+    description: 'Integration defect rate, API failures caught pre-release, contract violations detected, third-party incidents prevented. The numbers that tell you your integrations are protected.',
     tone: 'blue',
   },
 ];
@@ -206,23 +204,23 @@ const functionalTestingDeliverables: FunctionalTestingDeliverable[] = [
 const aiTestingCapabilities: AiTestingCapability[] = [
   {
     number: '01',
-    title: 'Build your test matrix from real data',
-    description: 'We analyse your user analytics — traffic by browser, device, OS, and screen size. AI builds a prioritised test matrix weighted by your actual user base. No generic lab. A matrix built for your product.',
+    title: 'Dependency graph analysis',
+    description: ' AI maps the full dependency graph of your application — which services call which, what data flows where, and which integration points have the highest failure probability. Tests are generated based on actual system architecture, not a spreadsheet someone maintains manually.',
   },
   {
     number: '02',
-    title: 'Identify high-risk pages and components',
-    description: 'AI analyses your frontend — CSS features, layout patterns, interactive elements, responsive breakpoints — and flags the pages and components most likely to render inconsistently across browsers. These get deeper coverage.',
+    title: 'Intelligent scenario generation',
+    description: ' Real integration failures happen in sequences. AI generates multi-step test scenarios that mirror real usage patterns — user signs up → triggers email service → writes to CRM → fires webhook. It tests the chain, not just the links.',
   },
   {
     number: '03',
-    title: 'Run AI-powered cross browser validation',
-    description: 'Visual and functional tests run across your prioritised matrix every release. AI compares rendering, detects anomalies, and flags cross browser inconsistencies. Engineers validate the complex cases and investigate browser-specific behaviour issues.',
+    title: 'Data flow validation',
+    description: 'AI traces data as it moves between systems. Input values, transformations, format conversions, edge cases in data types. If a field changes shape between services, AI catches the mismatch before it corrupts downstream data.',
   },
   {
     number: '04',
-    title: 'Report, prioritise, improve',
-    description: "Every cycle delivers reporting — which browsers have issues, which pages are affected, severity by user impact. Coverage trends track improvements over time. The matrix evolves as your traffic patterns change.",
+    title: 'Anomaly detection on API behaviour',
+    description: "AI baselines your API response patterns — latency, payload structure, error rates. When something deviates, it flags it. A third-party endpoint that starts returning 5% more errors than usual? You'll know before your users feel it.",
   },
 ];
 
@@ -263,7 +261,7 @@ export default function page() {
                 <>
                   Most bugs don't live inside a single module. They live in the gaps — where your frontend talks to your backend, your backend talks to a payment gateway, and a third-party API changes its response format without telling you. Our AI-powered integration and API testing finds the failures that happen between systems, before your users do.
                   <span className={classes.brightBadges}>
-                    ✅ Not faster testing     ✅ More effective testing  ✅ Measurably fewer bugs in production.
+                    ✅ Smarter endpoint coverage     ✅ End-to-end data flow checks  ✅ Resilience against API shifts.
                   </span>
                 </>
                 

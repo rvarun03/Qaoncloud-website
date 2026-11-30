@@ -80,30 +80,28 @@ const finTechData = {
 };
 
 const mistakesData = {
-  title: "Your features work in a demo. Do they work  ",
-  highlight: "in production?",
+  title: "Your iOS users and your Android users are using ",
+  highlight: "two different products",
   description: (
     <>
-      You built the feature. It passed code review. It looked great in staging. Then a user hit an edge case no one thought of, and your support queue caught fire.
-      
-      of, and your support queue caught fire.
+      Features behave differently across platforms, data fails to sync reliably, and notifications or flows break silently in production.
     </>
   ),
   cards: [
-    { title: "Coverage is shallow", description: "You're testing the happy path and calling it done. Real users don't follow the happy path. They enter unexpected inputs, skip steps, and use your product in ways no one planned for. Without AI analysing where defects actually cluster, you're guessing what to test." },
-    { title: "Engineers are testing their own code", description: `That's like proofreading your own essay. They'll miss what they expect to see. And every hour they spend testing is an hour they're not shipping.` },
-    { title: "Test cases are stale", description: "Requirements changed mid-sprint. Features evolved. Your test cases still reflect what the product looked like three months ago. Stale tests give you false confidence — and real production bugs." },
+    { title: "Platform parity is assumed, not tested", description: "Shipping iOS first or assuming mobile parity lets subtle feature, sync, and UI gaps build up quietly across platforms." },
+    { title: "Device fragmentation makes it worse", description: `Different OS versions and device skins vary in permissions, notifications, background tasks, and gestures — making manual checks impractical.` },
+    { title: "Platform bugs are hard to debug & unowned", description: "Reproducing device-specific bugs takes hours when iOS, Android, and web teams test in silos without owning cross-platform consistency." },
   ],
 }
 
 const releaseRegulationsData = {
-  title: "AI-powered functional testing.  ",
-  highlight: "Outcomes, not effort",
-  description: `We don't sell you hours or headcount: We commit to outcomes — fewer escaped defects, higher coverage across critical flows, and production stability you can measure.`,
+  title: "AI-powered cross platform testing.  ",
+  highlight: "Consistent experience. Every platform",
+  description: ` We validate iOS, Android, web, and desktop journeys so features behave consistently, data syncs cleanly, and high-risk divergence points get tested first.`,
   cards: [
-    { title: "AI at the test design layer, not just execution", description: "Most testing tools automate execution — running the same scripts, just faster. We use AI where it actually matters: deciding what to test and why. Our models analyse your application, your defect history, and your code changes to generate test cases targeting the areas most likely to break." },
-    { title: "Coverage that's measured, not assumed", description: "We map every critical user flow and track coverage against it. Not lines of code — real user paths. You'll know exactly which flows are tested, where gaps exist, and where bugs are most likely to escape." },
-    { title: "Results you can see in your defect metrics", description: "Escaped defect rate. Production bug counts. Coverage percentages. The metrics that actually tell you whether testing is working — not timesheets." },
+    { title: "Platform risk & parity validation:", description: " AI flags high-risk OS, device, and UI differences while verifying feature parity, inputs, and edge cases across platforms." },
+    { title: "Data sync & state consistency:", description: "Tests cross-platform flows — like editing on Android and checking on iOS — to catch sync timing, conflict, and state bugs." },
+    { title: "Outcomes, not device counts", description: "Measured by platform defects caught pre-release, parity gaps closed, and cross-platform incidents prevented — not device counts." },
   ],
 }
 
@@ -206,23 +204,23 @@ const functionalTestingDeliverables: FunctionalTestingDeliverable[] = [
 const aiTestingCapabilities: AiTestingCapability[] = [
   {
     number: '01',
-    title: 'Build your test matrix from real data',
-    description: 'We analyse your user analytics — traffic by browser, device, OS, and screen size. AI builds a prioritised test matrix weighted by your actual user base. No generic lab. A matrix built for your product.',
+    title: 'Platform behaviour mapping',
+    description: 'AI maps how each platform handles the same feature — navigation patterns, gesture recognition, permission prompts, background processing, notification delivery. It identifi:es the behavioural differences that cause real user-facing bugs, not theoretical compatibility lists.',
   },
   {
     number: '02',
-    title: 'Identify high-risk pages and components',
-    description: 'AI analyses your frontend — CSS features, layout patterns, interactive elements, responsive breakpoints — and flags the pages and components most likely to render inconsistently across browsers. These get deeper coverage.',
+    title: 'Device-OS combination prioritisation',
+    description: 'Not all devices matter equally. AI analyses your install base and usage data to prioritise the platform-device-OS combinations that carry the most user impact. Testing effort goes where your users are, not where a device lab has inventory.',
   },
   {
     number: '03',
-    title: 'Run AI-powered cross browser validation',
-    description: 'Visual and functional tests run across your prioritised matrix every release. AI compares rendering, detects anomalies, and flags cross browser inconsistencies. Engineers validate the complex cases and investigate browser-specific behaviour issues.',
+    title: 'Cross platform regression detection',
+    description: ' When you push an update, AI checks whether the change introduced a platform-specific regression. Feature that still works on iOS but broke on Android? Caught. Data sync that still works on web but times out on mobile? Flagged. Before release.',
   },
   {
     number: '04',
-    title: 'Report, prioritise, improve',
-    description: "Every cycle delivers reporting — which browsers have issues, which pages are affected, severity by user impact. Coverage trends track improvements over time. The matrix evolves as your traffic patterns change.",
+    title: 'OS update impact analysis',
+    description: "New iOS or Android version drops. AI maps which features in your app use APIs affected by the update — permissions changes, deprecated methods, new security restrictions. Targeted tests run before your users upgrade and discover the breakage.",
   },
 ];
 
@@ -261,9 +259,9 @@ export default function page() {
               title="Built for one platform. Works on all of them."
               description={
                 <>
-                  Your app works on iOS. Does it work on Android? Your web app works on desktop. Does it work on tablet? Cross platform bugs are silent — features that behave differently, data that syncs wrong, gestures that don't respond. Our AI-powered cross platform testing catches the inconsistencies across every platform your users are on.
+                   Your app works on iOS. Does it work on Android? Your web app works on desktop. Does it work on a tablet? Cross platform bugs are silent — features that behave differently, data that syncs wrong, gestures that don't respond. Our AI-powered cross platform testing catches the inconsistencies across every platform your users are on.
                   <span className={classes.brightBadges}>
-                    ✅ Not faster testing     ✅ More effective testing  ✅ Measurably fewer bugs in production.
+                    ✅ Consistent feature behavior     ✅ Accurate data syncing  ✅  Responsive touch gestures.
                   </span>
                 </>
                 

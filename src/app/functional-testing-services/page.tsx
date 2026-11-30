@@ -192,13 +192,13 @@ const functionalTestingDeliverables: FunctionalTestingDeliverable[] = [
     tone: 'dark',
   },
   {
-    title: 'Weekly QA reports',
-    description: 'A clear view of completed testing, defects found, coverage progress, and the priorities for the next cycle.',
+    title: 'Coverage dashboards',
+    description: 'Which critical flows are covered. Where gaps exist. How coverage is trending cycle over cycle.',
     tone: 'blue',
   },
   {
     title: 'Outcome reports',
-    description: 'Measurable progress against critical user flows, defect trends, and the outcomes that matter in production.',
+    description: ' Escaped defect rate, defect density by module, coverage progress against targets, and recommendations for the next cycle.',
     tone: 'blue',
   },
 ];
@@ -258,12 +258,12 @@ export default function page() {
           <div className={classes.homeHeroBg}>
             <IndustryPageHeader
               tag="Functional Testing Services | QAonCloud"
-              title="Every feature works. Every edge case covered"
+              title="New code ships. Old features don't break."
               description={
                 <>
-                  Your users don't file bug reports — they leave. Our AI-powered functional testing catches the bugs, glitches, and broken flows that manual QA misses.
+                  Every release is a risk. New code can quietly break what was already working — and your users will find it before your team does. Our AI-powered regression testing identifies exactly what's at risk with every change and tests it before anything reaches production.
                   <span className={classes.brightBadges}>
-                    ✅ Not faster testing     ✅ More effective testing  ✅ Measurably fewer bugs in production.
+                    ✅ No bloated test suites     ✅  No guesswork  ✅ Just the right tests, every time. 
                   </span>
                 </>
                 

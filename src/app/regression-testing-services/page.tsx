@@ -90,7 +90,7 @@ const mistakesData = {
   cards: [
     { title: "Your regression suite is bloated and blind", description: "You're running hundreds of test cases every release. Half of them test things that haven't changed. The other half miss the features that actually got affected by the new code. Volume without intelligence." },
     { title: "It worked before isn't a test strategy", description: `Your team assumes unchanged code stays unchanged. It doesn't. Dependencies shift, data flows change, side effects ripple. Without AI mapping the actual blast radius of every change, you're hoping — not testing.` },
-    { title: "Regression testing slows down releases instead of protecting them", description: "Every release waits for a full regression pass. Most of those tests are irrelevant to the change. The ones that matter get the same priority as everything else. Your test cycle is long, but your confidence is still low." },
+    { title: "Regression testing slows down releases instead of protecting them", description: "Instead of protecting them Every release waits for a full regression pass. Most of those tests are irrelevant to the change. The ones that matter get the same priority as everything else. Your test cycle is long, but your confidence is still low." },
   ],
 }
 
@@ -205,22 +205,22 @@ const aiTestingCapabilities: AiTestingCapability[] = [
   {
     number: '01',
     title: 'Change impact analysis',
-    description: `Every commit, every PR — AI traces the ripple effects through your codebase and maps which user flows, modules, and integrations are affected. Tests get selected based on actual risk, not a checklist someone wrote six months ago.`
+    description: `Every commit and PR is traced through your codebase to map affected flows and integrations, selecting tests by real risk instead of stale checklists.`
   },
   {
     number: '02',
     title: 'Risk-weighted test prioritisation',
-    description: 'Not all regressions are equal. A broken checkout is worse than a misaligned tooltip. AI ranks test cases by business impact and defect probability, so the highest-risk areas get validated first — every cycle.',
+    description: 'AI ranks tests by business impact and defect probability so high-risk areas like checkout get validated first every cycle.',
   },
   {
     number: '03',
     title: 'Defect pattern learning',
-    description: ' AI learns from every regression bug found — across your product and our client base. Where do regressions cluster? Integration boundaries. Shared state. Data migrations. AI generates targeted tests for these patterns in your product before the bugs show up.',
+    description: ' AI learns from past regression bugs across your product and client base, generating targeted tests for high-risk areas like integrations, shared state, and data migrations.',
   },
   {
     number: '04',
     title: 'Smart suite maintenance',
-    description: "Test suites decay. Selectors break, flows change, new features go untested. AI identifies broken tests, flags gaps in coverage, and suggests new cases — so your regression suite stays current without manual upkeep.",
+    description: "AI flags broken selectors, coverage gaps, and new test candidates so your regression suite stays current with minimal manual upkeep.",
   },
 ];
 
@@ -259,9 +259,9 @@ export default function page() {
               title="New code ships. Old features don't break."
               description={
                 <>
-                  Every release is a risk. New code can quietly break what was already working — and your users will find it before your team does. Our AI-powered regression testing identifies exactly what's at risk with every change and tests it before anything reaches production. No bloated test suites. No guesswork. Just the right tests, every time.
+                  Every release is a risk. New code can quietly break what was already working — and your users will find it before your team does. Our AI-powered regression testing identifies exactly what's at risk with every change and tests it before anything reaches production.
                   <span className={classes.brightBadges}>
-                    ✅ Not faster testing     ✅ More effective testing  ✅ Measurably fewer bugs in production.
+                    ✅ No bloated test suites.     ✅ No guesswork.  ✅ Just the right tests, every time.
                   </span>
                 </>
                 

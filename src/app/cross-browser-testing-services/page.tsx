@@ -80,30 +80,29 @@ const finTechData = {
 };
 
 const mistakesData = {
-  title: "Your features work in a demo. Do they work  ",
-  highlight: "in production?",
+  title: "You're testing on Chrome. Your users aren't  ",
+  highlight: "all on Chrome.",
   description: (
     <>
-      You built the feature. It passed code review. It looked great in staging. Then a user hit an edge case no one thought of, and your support queue caught fire.
-      
-      of, and your support queue caught fire.
+      Teams often test on one or two browsers while real users hit dozens of browser, device, and OS combinations with silent failures.
+
     </>
   ),
   cards: [
-    { title: "Coverage is shallow", description: "You're testing the happy path and calling it done. Real users don't follow the happy path. They enter unexpected inputs, skip steps, and use your product in ways no one planned for. Without AI analysing where defects actually cluster, you're guessing what to test." },
-    { title: "Engineers are testing their own code", description: `That's like proofreading your own essay. They'll miss what they expect to see. And every hour they spend testing is an hour they're not shipping.` },
-    { title: "Test cases are stale", description: "Requirements changed mid-sprint. Features evolved. Your test cases still reflect what the product looked like three months ago. Stale tests give you false confidence — and real production bugs." },
+    { title: "You don't know where it break", description: " Layouts break on Safari or forms fail silently on mobile Firefox while users leave without reporting the issue." },
+    { title: "Manual testing & equal effort fail", description: `Eyeballing six browsers misses subtle UI and touch bugs, while equal effort across browsers wastes time where traffic is low.` },
+    { title: "Breakpoints multiply the matrix", description: "Browsers, devices, screen sizes, and orientations create too many combinations to test manually yet too risky to skip." },
   ],
 }
 
 const releaseRegulationsData = {
-  title: "AI-powered functional testing.  ",
-  highlight: "Outcomes, not effort",
-  description: `We don't sell you hours or headcount: We commit to outcomes — fewer escaped defects, higher coverage across critical flows, and production stability you can measure.`,
+  title: "AI-powered cross browser testing. Test the combinations that matter,  ",
+  highlight: "not all of them.",
+  description: `We don't run your app on 200 browser-device combos and dump screenshots on you. AI identifies which combinations your users actually use, where visual and functional inconsistencies are most likely, and tests those with precision. Higher defect catch rates. Less noise.`,
   cards: [
-    { title: "AI at the test design layer, not just execution", description: "Most testing tools automate execution — running the same scripts, just faster. We use AI where it actually matters: deciding what to test and why. Our models analyse your application, your defect history, and your code changes to generate test cases targeting the areas most likely to break." },
-    { title: "Coverage that's measured, not assumed", description: "We map every critical user flow and track coverage against it. Not lines of code — real user paths. You'll know exactly which flows are tested, where gaps exist, and where bugs are most likely to escape." },
-    { title: "Results you can see in your defect metrics", description: "Escaped defect rate. Production bug counts. Coverage percentages. The metrics that actually tell you whether testing is working — not timesheets." },
+    { title: "Analytics-driven matrix & parity", description: "Uses real traffic analytics to prioritise key browser-device pairs and catch both visual shifts and broken interactions or forms." },
+    { title: "Rendering anomaly detection", description: "Compares renders to flag real issues — layout shifts, font fallbacks, CSS clashes, and overlaps — without pixel-noise false positives." },
+    { title: "Outcomes, not screenshots", description: " Measured by cross-browser defects caught pre-release, inconsistencies resolved, and lower browser-specific bug escape rates." },
   ],
 }
 
@@ -148,32 +147,32 @@ const functionalTestingSteps: ServiceStep[] = [
     id: 1,
     label: 'Step 1',
     position: 'left',
-    title: 'Understand your product',
-    description: 'We learn your application inside out — features, user roles, business rules, integrations, and the edge cases that keep your team up at night. We define success metrics together: target defect rates, coverage thresholds, the flows that matter most.',
+    title: 'Build your test matrix from real data',
+    description: 'We analyse your user analytics — traffic by browser, device, OS, and screen size. AI builds a prioritised test matrix weighted by your actual user base. No generic lab. A matrix built for your product.',
     icon: Binoculars,
   },
   {
     id: 2,
     label: 'Step 2',
     position: 'right',
-    title: 'Map critical user flows',
-    description: 'Every path a user can take, from onboarding to checkout. Each flow prioritised by business impact and historical defect density. Not guesswork — data.',
+    title: 'Identify high-risk pages and components',
+    description: 'AI analyses your frontend — CSS features, layout patterns, interactive elements, responsive breakpoints — and flags the pages and components most likely to render inconsistently across browsers. These get deeper coverage.',
     icon: FlowIcon,
   },
   {
     id: 3,
     label: 'Step 3',
     position: 'left',
-    title: 'AI-powered test design + engineering review',
-    description: 'AI generates risk-weighted test cases across positive paths, negative paths, boundary values, and edge cases. Engineers review, refine, and add the domain-specific scenarios only someone who knows your product would think of.',
+    title: 'Run AI-powered cross browser validation',
+    description: 'Visual and functional tests run across your prioritised matrix every release. AI compares rendering, detects anomalies, and flags cross browser inconsistencies. Engineers validate the complex cases and investigate browser-specific behaviour issues.',
     icon: Paintbrush,
   },
   {
     id: 4,
     label: 'Step 4',
     position: 'right',
-    title: 'Execute, measure and improve',
-    description: 'Tests run against your staging environment every cycle. You get reporting — not just pass/fail, but coverage progress, defect trends, and risk flags. Each cycle feeds back into the AI, making coverage smarter over time.',
+    title: 'Report, prioritise, improve',
+    description: 'Every cycle delivers reporting — which browsers have issues, which pages are affected, severity by user impact. Coverage trends track improvements over time. The matrix evolves as your traffic patterns change.',
     icon: FileChartColumn,
   },
 ]
@@ -206,23 +205,23 @@ const functionalTestingDeliverables: FunctionalTestingDeliverable[] = [
 const aiTestingCapabilities: AiTestingCapability[] = [
   {
     number: '01',
-    title: 'Build your test matrix from real data',
-    description: 'We analyse your user analytics — traffic by browser, device, OS, and screen size. AI builds a prioritised test matrix weighted by your actual user base. No generic lab. A matrix built for your product.',
+    title: 'Traffic-weighted test matrix ',
+    description: 'AI builds your test matrix from real user data — browser versions, device types, OS combinations, screen sizes. Testing effort concentrates on the combinations your users actually hit, not a generic list from a testing blog.',
   },
   {
     number: '02',
-    title: 'Identify high-risk pages and components',
-    description: 'AI analyses your frontend — CSS features, layout patterns, interactive elements, responsive breakpoints — and flags the pages and components most likely to render inconsistently across browsers. These get deeper coverage.',
+    title: 'Intelligent visual comparison',
+    description: 'AI compares page renders across browsers, identifying real issues like overlapping elements, hidden content, and broken interactions while ignoring harmless differences such as font rendering variations. Fewer false positives, more meaningful bug detection.',
   },
   {
     number: '03',
-    title: 'Run AI-powered cross browser validation',
-    description: 'Visual and functional tests run across your prioritised matrix every release. AI compares rendering, detects anomalies, and flags cross browser inconsistencies. Engineers validate the complex cases and investigate browser-specific behaviour issues.',
+    title: 'CSS and layout risk analysis',
+    description: ' AI analyses your stylesheets and markup to identify CSS features with known cross browser compatibility issues — flexbox gaps, grid rendering, backdrop filters, sticky positioning. It generates targeted tests for these risk areas before you even deploy.',
   },
   {
     number: '04',
-    title: 'Report, prioritise, improve',
-    description: "Every cycle delivers reporting — which browsers have issues, which pages are affected, severity by user impact. Coverage trends track improvements over time. The matrix evolves as your traffic patterns change.",
+    title: 'Responsive breakpoint testing',
+    description: " AI maps your responsive breakpoints and tests each one across the relevant device-browser combinations. Layout shifts, overflow issues, touch target sizing, viewport-specific bugs — validated at every breakpoint, not just the ones someone remembered to check.",
   },
 ];
 
@@ -257,13 +256,13 @@ export default function page() {
         <div className={classes.pageContent}>
           <div className={classes.homeHeroBg}>
             <IndustryPageHeader
-              tag="Functional Testing Services | QAonCloud"
-              title="Every feature works. Every edge case covered"
+              tag="Cross Browser Testing Services | QAonCloud"
+              title="Works on Chrome. Works everywhere."
               description={
                 <>
-                  Your users don't file bug reports — they leave. Our AI-powered functional testing catches the bugs, glitches, and broken flows that manual QA misses.
+                 Your product looks perfect on your developer's MacBook. Then a user opens it on Firefox, or Safari on an older iPhone, or Edge on a corporate laptop — and buttons overlap, forms break, and layouts collapse. Our AI-powered cross browser testing catches the inconsistencies your team doesn't see, across the browser and device combinations your users actually use.
                   <span className={classes.brightBadges}>
-                    ✅ Not faster testing     ✅ More effective testing  ✅ Measurably fewer bugs in production.
+                    ✅  Every browser     ✅  Every device  ✅ Every breakpoint.
                   </span>
                 </>
                 
