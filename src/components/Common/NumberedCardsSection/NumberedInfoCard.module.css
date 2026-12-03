@@ -8,9 +8,9 @@
   box-sizing: border-box;
   border: 1px solid #242E3D;
   border-radius: 10px;
-  background:
-    linear-gradient(0deg, rgba(5, 5, 5, 0.88), rgba(5, 5, 5, 0.88)),
-    linear-gradient(260.94deg, #2D2D2D -37.26%, #090C0E 100%);
+  background: linear-gradient(0deg, #050505, #050505),
+  linear-gradient(260.94deg, #2D2D2D -37.26%, #090C0E 100%);
+
 }
 
 .number,
@@ -31,6 +31,9 @@
 .footer {
   margin-top: auto;
   padding-top: 1.5rem;
+  font-size: 0.875rem;
+  color: #FF8641;
+
 }
 
 @media (max-width: 640px) {

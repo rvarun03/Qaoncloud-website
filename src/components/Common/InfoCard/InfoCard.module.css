@@ -13,13 +13,13 @@
 
 .icon {
   display: flex;
-  color: #FFA726;
+  color: var(--card-accent-color, #FFA726);
   line-height: 1;
 }
 
 .heading {
   margin: 1.25rem 0 0;
-  color: #FFA726;
+  color: var(--card-accent-color, #FFA726);
 }
 
 .description {

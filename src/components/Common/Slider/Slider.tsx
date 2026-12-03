@@ -23,6 +23,8 @@ import iqHive        from "../../../assets/logos/IQ-Hive_logo.png";
 import panther       from "../../../assets/logos/panther.png";
 import prompto       from "../../../assets/logos/prompto.png";
 import solidNetworks from "../../../assets/logos/Solid-Networks.png";
+import thangamayil from "../../../assets/logos/Thangamayil-background-removed.png";
+import OpusClip from "../../../assets/logos/Opus-background-image.png";
 
 type ClientLogo = {
   id: number;
@@ -33,6 +35,8 @@ type ClientLogo = {
 
 const clientLogos: ClientLogo[] = [
   { id: 2, src: notebene, alt: "Notebene", lightOnDark: true },
+  { id: 2, src: thangamayil, alt: "Thangamayil", lightOnDark: true },
+  { id: 2, src: OpusClip, alt: "OpusClip", lightOnDark: true },
   { id: 3, src: simplifyMoney, alt: "Simplify Money" },
   { id: 4, src: auxo, alt: "Auxo" },
   { id: 5, src: Indihood, alt: "Indihood" },
@@ -93,3 +97,4 @@ export default function ClientSlider({ heading }: ClientSliderProps) {
     </section>
   );
 }
+

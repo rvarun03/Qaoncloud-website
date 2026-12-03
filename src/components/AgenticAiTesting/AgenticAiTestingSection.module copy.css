@@ -1,0 +1,42 @@
+.section {
+    margin-top: var(--section-header-margin);
+  padding-bottom: var(--padding-bottom);
+}
+
+.header > div {
+  margin-bottom: 1.25rem;
+}
+
+.problemStatement {
+  max-width: 900px;
+  margin: 0 auto;
+  color: #FFA726 !important;
+  font-weight: 600;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 2fr));
+  align-items: stretch;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 5rem 0 3.5rem;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding-top: 4rem;
+  }
+}

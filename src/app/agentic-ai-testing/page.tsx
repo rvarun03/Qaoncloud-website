@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import AgenticAiTestingSection from '@/components/AgenticAiTesting/AgenticAiTestingSection';
+import AgenticAiEvidenceSection from '@/components/AgenticAiTesting/AgenticAiEvidenceSection';
+import AgenticAiValidationSection from '@/components/AgenticAiTesting/AgenticAiValidationSection';
 import NumberedCardsSection from '@/components/Common/NumberedCardsSection/NumberedCardsSection';
 import type { NumberedInfoCardProps } from '@/components/Common/NumberedCardsSection/NumberedInfoCard';
 import classes from './page.module.css';
@@ -63,6 +65,8 @@ export default function AgenticAiTestingPage() {
       <div className={classes.container}>
         <div className={classes.pageContent}>
           <AgenticAiTestingSection />
+          <AgenticAiValidationSection />
+          <AgenticAiEvidenceSection />
           <NumberedCardsSection
             heading="An AI agent does more than generate responses."
             highlightedHeading="We test every action it takes."
