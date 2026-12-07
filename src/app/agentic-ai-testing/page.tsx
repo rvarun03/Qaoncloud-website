@@ -4,7 +4,12 @@ import AgenticAiEvidenceSection from '@/components/AgenticAiTesting/AgenticAiEvi
 import AgenticAiValidationSection from '@/components/AgenticAiTesting/AgenticAiValidationSection';
 import NumberedCardsSection from '@/components/Common/NumberedCardsSection/NumberedCardsSection';
 import type { NumberedInfoCardProps } from '@/components/Common/NumberedCardsSection/NumberedInfoCard';
+import type { InfoCardProps } from '@/components/Common/InfoCard/InfoCard';
+import type { EvidenceCard } from '@/components/AgenticAiTesting/AgenticAiEvidenceSection';
 import classes from './page.module.css';
+import StepSection, { FlowIcon, type ServiceStep } from '@/components/Services/StepsSection'
+import { Binoculars, CircleCheck, FileChartColumn, Paintbrush, TriangleAlert } from 'lucide-react';
+import AgenticAiEvaluationSection from '@/components/AgenticAiTesting/AgenticAiEvaluationSection';
 
 const agentTestingCoverageCards: NumberedInfoCardProps[] = [
   {
@@ -50,6 +55,65 @@ const agentTestingCoverageCards: NumberedInfoCardProps[] = [
     footerText: 'AI SCALE + HUMAN JUDGEMENT',
   },
 ];
+
+const agenticAiChallengeCards: InfoCardProps[] = [
+  { icon: <TriangleAlert size={30} strokeWidth={2} aria-hidden="true" />, heading: 'Tool calls are unpredictable', description: 'Your agent has access to APIs, databases, browsers, and external services. But does it select the right tool, pass the correct arguments, and handle the response properly? A single incorrect tool call can compromise the entire task.' },
+  { icon: <TriangleAlert size={30} strokeWidth={2} aria-hidden="true" />, heading: 'Multi-step workflows break silently', description: 'An agent might need to research information, validate it, update a database, and notify a user. Every step depends on the previous one. One incorrect decision can send the entire workflow off track.' },
+  { icon: <TriangleAlert size={30} strokeWidth={2} aria-hidden="true" />, heading: "Safety checks aren't always enough", description: 'What happens when an agent receives a malicious instruction, encounters sensitive information, or attempts an action outside its permissions? Without systematic testing, safety gaps remain hidden until real users encounter them.' },
+  { icon: <TriangleAlert size={30} strokeWidth={2} aria-hidden="true" />, heading: "You can't trust an answer just because it sounds right", description: "An agent can produce a confident final response even after making incorrect decisions along the way. Without evaluating its actions, tool usage, intermediate outputs, and final results, you're testing only half the system." },
+];
+
+const agenticAiValidationCards: InfoCardProps[] = [
+  { icon: <CircleCheck size={30} strokeWidth={2} aria-hidden="true" />, heading: "Tool calling that does what it's supposed to", description: 'We validate whether agents select the correct tools, construct accurate arguments, interpret tool responses, and handle failed or unexpected calls. Every interaction is tested against the intended task and expected behaviour.' },
+  { icon: <CircleCheck size={30} strokeWidth={2} aria-hidden="true" />, heading: 'Multi-step workflows that stay on track', description: 'We test complete agent workflows, including planning, execution, decision-making, retries, and task completion. When a step fails, we check whether the agent recovers, adapts, or stops appropriately.' },
+  { icon: <CircleCheck size={30} strokeWidth={2} aria-hidden="true" />, heading: 'Safety checks built into agent behaviour', description: "We test permission boundaries, prompt injection resistance, sensitive data handling, action approvals, and policy compliance. The goal is to prevent agents from taking actions they shouldn't." },
+  { icon: <CircleCheck size={30} strokeWidth={2} aria-hidden="true" />, heading: 'Outcomes you can measure', description: "We track task completion accuracy, tool selection accuracy, argument correctness, workflow reliability, policy violations, and recovery behaviour. You'll know where your agents perform well — and where they need improvement." },
+];
+
+const agenticAiEvidenceCards: EvidenceCard[] = [
+  { heading: 'Agent test scenarios', description: 'Structured test cases covering tool selection, argument validation, multi-step execution, context management, and edge cases. Each scenario is mapped to its expected behaviour.' },
+  { heading: 'Tool calling validation reports', description: 'Tool selection accuracy, argument correctness, response interpretation, and failure handling. Clear evidence of where agent-tool interactions go wrong.' },
+  { heading: 'Workflow execution reports', description: 'Step-by-step execution traces showing decisions, tool calls, intermediate outputs, failed steps, retries, and final task completion.' },
+  { heading: 'Safety and security assessment', description: 'Findings covering prompt injection, permission violations, sensitive data exposure, unauthorised actions, and guardrail effectiveness.' },
+  { heading: 'Agent evaluation dashboards', description: 'Task success rate, tool call accuracy, workflow completion, recovery rate, safety violations, and evaluation trends across test cycles.' },
+  { heading: 'Recommendations and improvement roadmap', description: 'Prioritised findings with reproducible scenarios, risk assessment, and recommendations to improve agent reliability and safety.' },
+];
+
+const functionalTestingSteps: ServiceStep[] = [
+  {
+    id: 1,
+    label: 'Step 1',
+    position: 'left',
+    title: 'Understand your product',
+    description: 'We learn your application inside out — features, user roles, business rules, integrations, and the edge cases that keep your team up at night. We define success metrics together: target defect rates, coverage thresholds, the flows that matter most.',
+    icon: Binoculars,
+  },
+  {
+    id: 2,
+    label: 'Step 2',
+    position: 'right',
+    title: 'Map critical user flows',
+    description: 'Every path a user can take, from onboarding to checkout. Each flow prioritised by business impact and historical defect density. Not guesswork — data.',
+    icon: FlowIcon,
+  },
+  {
+    id: 3,
+    label: 'Step 3',
+    position: 'left',
+    title: 'AI-powered test design + engineering review',
+    description: 'AI generates risk-weighted test cases across positive paths, negative paths, boundary values, and edge cases. Engineers review, refine, and add the domain-specific scenarios only someone who knows your product would think of.',
+    icon: Paintbrush,
+  },
+  {
+    id: 4,
+    label: 'Step 4',
+    position: 'right',
+    title: 'Execute, measure and improve',
+    description: 'Tests run against your staging environment every cycle. You get reporting — not just pass/fail, but coverage progress, defect trends, and risk flags. Each cycle feeds back into the AI, making coverage smarter over time.',
+    icon:   FileChartColumn,
+  },
+]
+
 export const metadata: Metadata = {
   title: 'Agentic AI Testing | QAonCloud',
   description:
@@ -64,14 +128,41 @@ export default function AgenticAiTestingPage() {
     <div>
       <div className={classes.container}>
         <div className={classes.pageContent}>
-          <AgenticAiTestingSection />
-          <AgenticAiValidationSection />
-          <AgenticAiEvidenceSection />
+          <AgenticAiTestingSection
+            ariaLabel="Agentic AI testing challenges"
+            title="Your AI agent passed the demo. What happens when it"
+            highlight="acts on its own?"
+            description="Your agent understood the prompt. It generated a response. The demo looked perfect. Then a real user asked it to complete a task involving multiple tools, conflicting information, and an unexpected error. It called the wrong API, skipped a validation step, and returned a result that looked convincing but was completely wrong."
+            problemStatement="That’s the problem with testing agentic AI like a chatbot."
+            cards={agenticAiChallengeCards}
+          />
+          <AgenticAiValidationSection
+            ariaLabel="Agentic AI testing validation"
+            title="Agentic AI testing."
+            highlight="Validate every decision,"
+            trailingText="not just the final answer."
+            description="We test how your AI agents think through tasks, interact with tools, manage context, and execute actions. From the first tool call to the final response, every critical step is validated."
+            cards={agenticAiValidationCards}
+            accentColor="#00FF59"
+          />
+          <AgenticAiEvidenceSection
+            ariaLabel="Evidence you can act on"
+            title=""
+            highlight="Evidence"
+            trailingText="you can act on."
+            cards={agenticAiEvidenceCards}
+          />
           <NumberedCardsSection
             heading="An AI agent does more than generate responses."
             highlightedHeading="We test every action it takes."
             cards={agentTestingCoverageCards}
           />
+          <StepSection
+                        title="How we design and execute "
+                        highlight="functional tests"
+                        steps={functionalTestingSteps}
+                      />
+          <AgenticAiEvaluationSection />
         </div>
       </div>
     </div>

@@ -6,10 +6,11 @@
   align-items: flex-start;
   padding: 2rem;
   box-sizing: border-box;
-  border: 1px solid #242E3D;
+  
   border-radius: 10px;
-  background: linear-gradient(0deg, #050505, #050505),
-  linear-gradient(260.94deg, #2D2D2D -37.26%, #090C0E 100%);
+  background: linear-gradient(260.89deg, #1A1B1D -37.57%, #0C0D0F 100%);
+  border: 1px solid #292929;
+  
 
 }
 

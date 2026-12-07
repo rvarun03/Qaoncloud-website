@@ -12,10 +12,12 @@
 .card {
   position: relative;
   min-width: 0;
-  padding: 2rem;
+  padding: 1.875rem;
+  overflow: hidden;
   border: 1px solid #292929;
-  border-radius: 10px;
+  border-radius: 20px;
   background: linear-gradient(120deg, rgba(11, 25, 41, 0.95), rgba(12, 50, 122, 0.95));
+}
 
 .card::after {
   content: "";
@@ -31,8 +33,10 @@
 
 .card h3,
 .card p {
-  margin-left: 0;
+  position: relative;
+  z-index: 1;
   margin-right: 0;
+  margin-left: 0;
 }
 
 .card h3 {
