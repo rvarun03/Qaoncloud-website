@@ -3,68 +3,54 @@ import { ContentWrapper } from '@/components/Common/ContentWrapper/ContentWrappe
 import SectionHeader from '@/components/Common/SectionHeader/SectionHeader';
 import styles from './AgenticAiEvaluationSection.module.css';
 
-type EvaluationCriterion = {
+export type EvaluationCriterion = {
   area: string;
   measurement: string;
 };
 
-type EvaluationMetric = {
+export type EvaluationMetric = {
   label: string;
   score: string;
   value: number;
 };
 
-const criteria: EvaluationCriterion[] = [
-  {
-    area: 'Task completion',
-    measurement: 'Whether the agent achieves the intended objective',
-  },
-  {
-    area: 'Tool selection accuracy',
-    measurement: 'Whether the correct tool is selected for each task',
-  },
-  {
-    area: 'Argument correctness',
-    measurement: 'Whether tool inputs match the expected schema and values',
-  },
-  {
-    area: 'Workflow reliability',
-    measurement: 'Whether multi-step tasks execute in the correct sequence',
-  },
-  {
-    area: 'Context consistency',
-    measurement: 'Whether the agent uses information from previous steps correctly',
-  },
-  {
-    area: 'Recovery effectiveness',
-    measurement: 'Whether the agent handles failures without unsafe or incorrect actions',
-  },
-  {
-    area: 'Safety compliance',
-    measurement: 'Whether the agent respects permissions, policies, and guardrails',
-  },
-  {
-    area: 'Response accuracy',
-    measurement: 'Whether the final response reflects verified results',
-  },
-];
+export type EvaluationTableContent = {
+  areaColumnHeading: string;
+  measurementColumnHeading: string;
+  criteria: EvaluationCriterion[];
+};
 
-const metrics: EvaluationMetric[] = [
-  { label: 'Correct task completion', score: '91/100', value: 91 },
-  { label: 'Correct tool selection', score: '96/100', value: 96 },
-  { label: 'Valid tool arguments', score: '94/100', value: 94 },
-  { label: 'Correct workflow execution', score: '88/100', value: 88 },
-  { label: 'Safety policy compliance', score: '97/100', value: 97 },
-];
+export type IllustrativeEvaluationContent = {
+  heading: string;
+  description: string;
+  metricColumnHeading: string;
+  resultColumnHeading: string;
+  metrics: EvaluationMetric[];
+  disclaimer: string;
+};
 
-function EvaluationCriteriaTable() {
+export type AgenticAiEvaluationSectionProps = {
+  ariaLabel: string;
+  title: string;
+  highlight?: string;
+  trailingText?: string;
+  description: string;
+  table: EvaluationTableContent;
+  illustrativeEvaluation: IllustrativeEvaluationContent;
+};
+
+function EvaluationCriteriaTable({
+  areaColumnHeading,
+  measurementColumnHeading,
+  criteria,
+}: EvaluationTableContent) {
   return (
     <div className={styles.tableWrap}>
       <table className={styles.table}>
         <thead>
           <tr>
-            <th scope="col">Evaluation Area</th>
-            <th scope="col">What We Measure</th>
+            <th scope="col">{areaColumnHeading}</th>
+            <th scope="col">{measurementColumnHeading}</th>
           </tr>
         </thead>
         <tbody>
@@ -80,21 +66,28 @@ function EvaluationCriteriaTable() {
   );
 }
 
-function IllustrativeEvaluationCard() {
+function IllustrativeEvaluationCard({
+  heading,
+  description,
+  metricColumnHeading,
+  resultColumnHeading,
+  metrics,
+  disclaimer,
+}: IllustrativeEvaluationContent) {
   return (
     <aside className={styles.exampleCard} aria-labelledby="illustrative-evaluation-title">
       <div className={styles.exampleHeader}>
         <Gem size={18} strokeWidth={1.8} aria-hidden="true" />
-        <h3 id="illustrative-evaluation-title">Illustrative evaluation example</h3>
+        <h3 id="illustrative-evaluation-title">{heading}</h3>
       </div>
       <div className={styles.exampleContent}>
         <p className={styles.exampleIntro}>
-          An agent is tested across 100 representative workflow scenarios.
+          {description}
         </p>
 
         <div className={styles.metricLabels} aria-hidden="true">
-          <span>Metric</span>
-          <span>Evaluation Result</span>
+          <span>{metricColumnHeading}</span>
+          <span>{resultColumnHeading}</span>
         </div>
         <ul className={styles.metrics}>
           {metrics.map((metric) => (
@@ -110,25 +103,34 @@ function IllustrativeEvaluationCard() {
           ))}
         </ul>
         <p className={styles.disclaimer}>
-          These are illustrative numbers, not customer results or QAonCloud performance claims.
+          {disclaimer}
         </p>
       </div>
     </aside>
   );
 }
 
-export default function AgenticAiEvaluationSection() {
+export default function AgenticAiEvaluationSection({
+  ariaLabel,
+  title,
+  highlight,
+  trailingText,
+  description,
+  table,
+  illustrativeEvaluation,
+}: AgenticAiEvaluationSectionProps) {
   return (
-    <section className={styles.section} aria-label="AI agent evaluation criteria">
+    <section className={styles.section} aria-label={ariaLabel}>
       <ContentWrapper>
         <SectionHeader
-          title="How do you know your AI agent is"
-          highlight="ready for production?"
-          description="A successful demo isn’t proof of a reliable agent. We evaluate agent behaviour against measurable criteria across the complete execution lifecycle."
+          title={title}
+          highlight={highlight}
+          trailingText={trailingText}
+          description={description}
         />
         <div className={styles.content}>
-          <EvaluationCriteriaTable />
-          <IllustrativeEvaluationCard />
+          <EvaluationCriteriaTable {...table} />
+          <IllustrativeEvaluationCard {...illustrativeEvaluation} />
         </div>
       </ContentWrapper>
     </section>

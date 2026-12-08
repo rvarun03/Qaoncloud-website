@@ -162,7 +162,40 @@ export default function AgenticAiTestingPage() {
                         highlight="functional tests"
                         steps={functionalTestingSteps}
                       />
-          <AgenticAiEvaluationSection />
+          <AgenticAiEvaluationSection
+            ariaLabel="AI agent evaluation criteria"
+            title="How do you know your AI agent is"
+            highlight="ready for production?"
+            description="A successful demo isn’t proof of a reliable agent. We evaluate agent behaviour against measurable criteria across the complete execution lifecycle."
+            table={{
+              areaColumnHeading: 'Evaluation Area',
+              measurementColumnHeading: 'What We Measure',
+              criteria: [
+                { area: 'Task completion', measurement: 'Whether the agent achieves the intended objective' },
+                { area: 'Tool selection accuracy', measurement: 'Whether the correct tool is selected for each task' },
+                { area: 'Argument correctness', measurement: 'Whether tool inputs match the expected schema and values' },
+                { area: 'Workflow reliability', measurement: 'Whether multi-step tasks execute in the correct sequence' },
+                { area: 'Context consistency', measurement: 'Whether the agent uses information from previous steps correctly' },
+                { area: 'Recovery effectiveness', measurement: 'Whether the agent handles failures without unsafe or incorrect actions' },
+                { area: 'Safety compliance', measurement: 'Whether the agent respects permissions, policies, and guardrails' },
+                { area: 'Response accuracy', measurement: 'Whether the final response reflects verified results' },
+              ],
+            }}
+            illustrativeEvaluation={{
+              heading: 'Illustrative evaluation example',
+              description: 'An agent is tested across 100 representative workflow scenarios.',
+              metricColumnHeading: 'Metric',
+              resultColumnHeading: 'Evaluation Result',
+              metrics: [
+                { label: 'Correct task completion', score: '91/100', value: 91 },
+                { label: 'Correct tool selection', score: '96/100', value: 96 },
+                { label: 'Valid tool arguments', score: '94/100', value: 94 },
+                { label: 'Correct workflow execution', score: '88/100', value: 88 },
+                { label: 'Safety policy compliance', score: '97/100', value: 97 },
+              ],
+              disclaimer: 'These are illustrative numbers, not customer results or QAonCloud performance claims.',
+            }}
+          />
         </div>
       </div>
     </div>
