@@ -10,6 +10,8 @@ import classes from './page.module.css';
 import StepSection, { FlowIcon, type ServiceStep } from '@/components/Services/StepsSection'
 import { Binoculars, CircleCheck, FileChartColumn, Paintbrush, TriangleAlert } from 'lucide-react';
 import AgenticAiEvaluationSection from '@/components/AgenticAiTesting/AgenticAiEvaluationSection';
+import IndustryPageHeader from '@/components/Industries/FinTech/Header/IndustryPageHeader';
+import SectionDivider from '@/components/Common/SectionDivider/SectionDivider';
 
 const agentTestingCoverageCards: NumberedInfoCardProps[] = [
   {
@@ -128,6 +130,20 @@ export default function AgenticAiTestingPage() {
     <div>
       <div className={classes.container}>
         <div className={classes.pageContent}>
+          <div className={classes.homeHeroBg}>
+            <IndustryPageHeader
+              tag="AGENTIC AI TESTING"
+              title="Your AI agent works. Can you trust its decisions?"
+              description="An AI agent can answer a question correctly and still fail the task. It might call the wrong tool, skip a critical step, use incorrect data, or take an action it shouldn't."
+              secondaryHeading="Traditional testing checks what AI says. Agentic AI testing checks what AI does."
+              secondaryDescription="QAonCloud tests tool calling, multi-step agent workflows, decision-making, and safety controls to make sure your AI agents behave reliably, safely, and as intended — even when things don't go according to plan."
+              imageSrc="/Images/IntegrationTesting/Integration-Testing.png"
+              imageAlt="AI agent workflow visualisation"
+              buttonText="Talk To An Expert"
+              secondaryButtonText="See How We Work"
+              secondaryButtonHref="/How-we-work"
+            />
+          </div>
           <AgenticAiTestingSection
             ariaLabel="Agentic AI testing challenges"
             title="Your AI agent passed the demo. What happens when it"
@@ -136,6 +152,7 @@ export default function AgenticAiTestingPage() {
             problemStatement="That’s the problem with testing agentic AI like a chatbot."
             cards={agenticAiChallengeCards}
           />
+          <SectionDivider />
           <AgenticAiValidationSection
             ariaLabel="Agentic AI testing validation"
             title="Agentic AI testing."
@@ -145,6 +162,7 @@ export default function AgenticAiTestingPage() {
             cards={agenticAiValidationCards}
             accentColor="#00FF59"
           />
+          <SectionDivider />
           <AgenticAiEvidenceSection
             ariaLabel="Evidence you can act on"
             title=""
@@ -152,16 +170,19 @@ export default function AgenticAiTestingPage() {
             trailingText="you can act on."
             cards={agenticAiEvidenceCards}
           />
+          <SectionDivider />
           <NumberedCardsSection
             heading="An AI agent does more than generate responses."
             highlightedHeading="We test every action it takes."
             cards={agentTestingCoverageCards}
           />
+          <SectionDivider />
           <StepSection
                         title="How we design and execute "
                         highlight="functional tests"
                         steps={functionalTestingSteps}
                       />
+          <SectionDivider />
           <AgenticAiEvaluationSection
             ariaLabel="AI agent evaluation criteria"
             title="How do you know your AI agent is"

@@ -10,6 +10,8 @@ import classes from './page.module.css';
 import StepSection, { FlowIcon, type ServiceStep } from '@/components/Services/StepsSection'
 import { Binoculars, CircleCheck, FileChartColumn, Paintbrush, TriangleAlert } from 'lucide-react';
 import AgenticAiEvaluationSection from '@/components/AgenticAiTesting/AgenticAiEvaluationSection';
+import IndustryPageHeader from '@/components/Industries/FinTech/Header/IndustryPageHeader';
+import SectionDivider from '@/components/Common/SectionDivider/SectionDivider';
 
 const agentTestingCoverageCards: NumberedInfoCardProps[] = [
   {
@@ -178,6 +180,18 @@ export default function AgenticAiTestingPage() {
     <div>
       <div className={classes.container}>
         <div className={classes.pageContent}>
+          <IndustryPageHeader
+              tag="AI STRATEGY & CONSULTING"
+              title="Know where AI will pay off before you invest in it."
+              description="Many AI initiatives start with a tool and end with a stalled pilot, because the use case was wrong, the data wasn't ready, or nobody could prove the feature was good enough to release."
+              secondaryHeading="Most consulting tells you what to build. QAonCloud defines how it will be evaluated, governed, and approved."
+              secondaryDescription="We cover AI readiness assessment, use case prioritization, risk assessment, and governance — covering value-ranked use cases, pre-pilot readiness gaps, and built-in release criteria before you scale."
+              imageSrc="/Images/IntegrationTesting/Integration-Testing.png"
+              imageAlt="AI agent workflow visualisation"
+              buttonText="Talk To An Expert"
+              secondaryButtonText="See How We Work"
+              secondaryButtonHref="/How-we-work"
+            />
           <AgenticAiTestingSection
             ariaLabel="AI Strategy and Consulting challenges"
             title="Your AI pilot looked promising. What happens when you "
@@ -190,6 +204,7 @@ export default function AgenticAiTestingPage() {
             problemStatement="That's the problem with starting AI adoption from the tool instead of the strategy."
             cards={agenticAiChallengeCards}
           />
+          <SectionDivider />
 
           <AgenticAiValidationSection
             ariaLabel="AI Strategy and Consulting validation"
@@ -200,53 +215,116 @@ export default function AgenticAiTestingPage() {
             cards={agenticAiValidationCards}
             accentColor="#00FF59"
           />
+          <SectionDivider />
           <AgenticAiEvidenceSection
             ariaLabel="Evidence you can act on"
             title="What you Get"
             cards={agenticAiEvidenceCards}
           />
+          <SectionDivider />
           <NumberedCardsSection
             heading="Test automation using AI does more than draft scripts. "
             highlightedHeading="We review every step that shapes your suite."
             cards={agentTestingCoverageCards}
           />
+          <SectionDivider />
           <StepSection
-                        title="How we design and execute "
-                        highlight="functional tests"
-                        steps={functionalTestingSteps}
-                      />
+            title="How we design and execute "
+            highlight="functional tests"
+            steps={functionalTestingSteps}
+          />
+          <SectionDivider />
           <AgenticAiEvaluationSection
-            ariaLabel="AI agent evaluation criteria"
-            title="How do you know your AI agent is"
-            highlight="ready for production?"
-            description="A successful demo isn’t proof of a reliable agent. We evaluate agent behaviour against measurable criteria across the complete execution lifecycle."
+            ariaLabel="AI Strategy and Consulting assessment criteria"
+            title="How do you know your organisation is"
+            highlight="ready for AI?"
+            description="A promising pilot isn't proof of readiness. We assess your organisation against measurable criteria across eight areas, so you can see what is ready, what needs improvement, and what to prioritise first."
             table={{
-              areaColumnHeading: 'Evaluation Area',
-              measurementColumnHeading: 'What We Measure',
+              areaColumnHeading: 'Assessment Area',
+              measurementColumnHeading: 'What We Evaluate',
               criteria: [
-                { area: 'Task completion', measurement: 'Whether the agent achieves the intended objective' },
-                { area: 'Tool selection accuracy', measurement: 'Whether the correct tool is selected for each task' },
-                { area: 'Argument correctness', measurement: 'Whether tool inputs match the expected schema and values' },
-                { area: 'Workflow reliability', measurement: 'Whether multi-step tasks execute in the correct sequence' },
-                { area: 'Context consistency', measurement: 'Whether the agent uses information from previous steps correctly' },
-                { area: 'Recovery effectiveness', measurement: 'Whether the agent handles failures without unsafe or incorrect actions' },
-                { area: 'Safety compliance', measurement: 'Whether the agent respects permissions, policies, and guardrails' },
-                { area: 'Response accuracy', measurement: 'Whether the final response reflects verified results' },
+                {
+                  area: 'Business readiness',
+                  measurement: 'Whether AI objectives and expected value are clearly defined',
+                },
+                {
+                  area: 'Use case prioritisation',
+                  measurement: 'Whether opportunities are ranked by value, feasibility, effort, and risk',
+                },
+                {
+                  area: 'Data readiness',
+                  measurement: 'Whether data quality, availability, privacy, and ownership support AI use',
+                },
+                {
+                  area: 'Technology readiness',
+                  measurement: 'Whether infrastructure, APIs, and integrations can support AI features',
+                },
+                {
+                  area: 'Vendor and technology fit',
+                  measurement: 'Whether chosen models and platforms match your requirements',
+                },
+                {
+                  area: 'Quality readiness',
+                  measurement: 'Whether evaluation methods and release criteria exist for AI features',
+                },
+                {
+                  area: 'Security and governance',
+                  measurement: 'Whether AI risk, privacy, compliance, and accountability are covered',
+                },
+                {
+                  area: 'Operational readiness',
+                  measurement: 'Whether the team has the skills, ownership, and processes to sustain AI',
+                },
               ],
             }}
             illustrativeEvaluation={{
-              heading: 'Illustrative evaluation example',
-              description: 'An agent is tested across 100 representative workflow scenarios.',
+              heading: 'Illustrative readiness example',
+              description: 'An organisation is assessed across 100 readiness checkpoints covering eight areas.',
               metricColumnHeading: 'Metric',
               resultColumnHeading: 'Evaluation Result',
               metrics: [
-                { label: 'Correct task completion', score: '91/100', value: 91 },
-                { label: 'Correct tool selection', score: '96/100', value: 96 },
-                { label: 'Valid tool arguments', score: '94/100', value: 94 },
-                { label: 'Correct workflow execution', score: '88/100', value: 88 },
-                { label: 'Safety policy compliance', score: '97/100', value: 97 },
+                {
+                  label: 'Business readiness',
+                  score: '90/100',
+                  value: 90,
+                },
+                {
+                  label: 'Use case prioritisation',
+                  score: '85/100',
+                  value: 85,
+                },
+                {
+                  label: 'Data readiness',
+                  score: '65/100',
+                  value: 65,
+                },
+                {
+                  label: 'Technology readiness',
+                  score: '75/100',
+                  value: 75,
+                },
+                {
+                  label: 'Quality readiness',
+                  score: '50/100',
+                  value: 50,
+                },
+                {
+                  label: 'Security and governance',
+                  score: '60/100',
+                  value: 60,
+                },
+                {
+                  label: 'Vendor and technology fit',
+                  score: '80/100',
+                  value: 80,
+                },
+                {
+                  label: 'Operational readiness',
+                  score: '70/100',
+                  value: 70,
+                },
               ],
-              disclaimer: 'These are illustrative numbers, not customer results or QAonCloud performance claims.',
+              disclaimer: 'These are illustrative numbers, not client results or QAonCloud performance claims',
             }}
           />
         </div>

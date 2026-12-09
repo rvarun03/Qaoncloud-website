@@ -1,5 +1,6 @@
 .container {
   position: relative;
+  padding-bottom: var(--padding-bottom);
   min-height: 100vh;   /* 🔑 REQUIRED */
   background-color: var(--color-container);
   overflow: hidden;

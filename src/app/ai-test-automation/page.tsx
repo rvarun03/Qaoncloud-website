@@ -10,6 +10,8 @@ import classes from './page.module.css';
 import StepSection, { FlowIcon, type ServiceStep } from '@/components/Services/StepsSection'
 import { Binoculars, CircleCheck, FileChartColumn, Paintbrush, TriangleAlert } from 'lucide-react';
 import AgenticAiEvaluationSection from '@/components/AgenticAiTesting/AgenticAiEvaluationSection';
+import IndustryPageHeader from '@/components/Industries/FinTech/Header/IndustryPageHeader';
+import SectionDivider from '@/components/Common/SectionDivider/SectionDivider';
 
 const agentTestingCoverageCards: NumberedInfoCardProps[] = [
   {
@@ -178,7 +180,18 @@ export default function AgenticAiTestingPage() {
     <div>
       <div className={classes.container}>
         <div className={classes.pageContent}>
-
+          <IndustryPageHeader
+              tag="TEST AUTOMATION USING AI"
+              title="AI writes the first draft of your tests. Engineers decide what ships."
+              description="AI can generate test cases and keep scripts running faster than any team working by hand. But unreviewed AI output can produce tests that pass without proving anything, and repairs that hide real defects."
+              secondaryHeading="AI is good at volume. Engineers decide what matters."
+              secondaryDescription="QAonCloud's test automation using AI combines AI test generation and test script maintenance with human-in-the-loop testing at every stage — delivering AI test automation services and AI-assisted test automation for regression test automation you can trust."
+              imageSrc="/Images/IntegrationTesting/Integration-Testing.png"
+              imageAlt="AI agent workflow visualisation"
+              buttonText="Talk To An Expert"
+              secondaryButtonText="See How We Work"
+              secondaryButtonHref="/How-we-work"
+            />
           <AgenticAiTestingSection
             ariaLabel="Test Automation using AI challenges"
             title="AI-generated tests are fast. "
@@ -188,6 +201,7 @@ export default function AgenticAiTestingPage() {
             problemStatement="That's the problem with trusting AI-assisted test automation without review."
             cards={agenticAiChallengeCards}
           />
+          <SectionDivider />
 
           <AgenticAiValidationSection
             ariaLabel="Test Automation using AI validation"
@@ -198,24 +212,28 @@ export default function AgenticAiTestingPage() {
             cards={agenticAiValidationCards}
             accentColor="#00FF59"
           />
+          <SectionDivider />
 
           <AgenticAiEvidenceSection
             ariaLabel="Evidence you can act on"
             title="What You get"
             cards={agenticAiEvidenceCards}
           />
+          <SectionDivider />
 
           <NumberedCardsSection
             heading="Test automation using AI does more than draft scripts. "
             highlightedHeading="We review every step that shapes your suite."
             cards={agentTestingCoverageCards}
           />
+          <SectionDivider />
 
           <StepSection
             title="How we design and execute "
             highlight="functional tests"
             steps={functionalTestingSteps}
           />
+          <SectionDivider />
 
           <AgenticAiEvaluationSection
             ariaLabel="Test automation using AI evaluation criteria"

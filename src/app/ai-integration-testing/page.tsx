@@ -10,6 +10,8 @@ import classes from './page.module.css';
 import StepSection, { FlowIcon, type ServiceStep } from '@/components/Services/StepsSection'
 import { Binoculars, CircleCheck, FileChartColumn, Paintbrush, TriangleAlert } from 'lucide-react';
 import AgenticAiEvaluationSection from '@/components/AgenticAiTesting/AgenticAiEvaluationSection';
+import IndustryPageHeader from '@/components/Industries/FinTech/Header/IndustryPageHeader';
+import SectionDivider from '@/components/Common/SectionDivider/SectionDivider';
 
 const agentTestingCoverageCards: NumberedInfoCardProps[] = [
   {
@@ -178,16 +180,29 @@ export default function AgenticAiTestingPage() {
     <div>
       <div className={classes.container}>
         <div className={classes.pageContent}>
+          <IndustryPageHeader
+              tag="AI INTEGRATION TESTING"
+              title="Your AI works in isolation. Can it survive your actual stack?"
+              description="An AI model or prompt can pass unit tests and still fail in production — when an LLM API times out, a RAG pipeline pulls stale context, a vector database returns mismatched records, or downstream systems receive bad data."
+              secondaryHeading="Testing a model in isolation checks how it thinks. AI integration testing checks how it connects."
+              secondaryDescription="Our AI integration testing combines AI system integration testing, LLM integration testing, RAG pipeline testing, vector database testing, AI API integration testing, AI data integration testing, and AI workflow testing — backed by automated AI integration testing and third-party AI integration testing before release."
+              imageSrc="/Images/IntegrationTesting/Integration-Testing.png"
+              imageAlt="AI agent workflow visualisation"
+              buttonText="Talk To An Expert"
+              secondaryButtonText="See How We Work"
+              secondaryButtonHref="/How-we-work"
+            />
           <AgenticAiTestingSection
             ariaLabel="AI Integration testing challenges"
             title="Your AI feature worked in the sandbox. What happens when you "
             highlight="wire it into production?"
             description={`The model answered well. The prompt looked solid. The local demo ran without a hitch.
 
-          Then it met the rest of your stack. An authentication token expired mid-flow, a retrieval query pulled outdated documents, a third-party API returned a partial payload, and a downstream CRM or database got corrupted data.`}
-            problemStatement="That's the problem with testing AI components in isolation instead of running thorough AI integration testing."
-            cards={agenticAiChallengeCards}
-          />
+            Then it met the rest of your stack. An authentication token expired mid-flow, a retrieval query pulled outdated documents, a third-party API returned a partial payload, and a downstream CRM or database got corrupted data.`}
+              problemStatement="That's the problem with testing AI components in isolation instead of running thorough AI integration testing."
+              cards={agenticAiChallengeCards}
+            />
+          <SectionDivider />
 
           <AgenticAiValidationSection
             ariaLabel="AI Integration testing validation"
@@ -198,24 +213,26 @@ export default function AgenticAiTestingPage() {
             cards={agenticAiValidationCards}
             accentColor="#00FF59"
           />
+          <SectionDivider />
 
           <AgenticAiEvidenceSection
             ariaLabel="Evidence you can act on"
             title="What You get"
             cards={agenticAiEvidenceCards}
           />
-          
+          <SectionDivider />
           <NumberedCardsSection
             heading="How we run your "
             highlightedHeading="AI integration testing engagement"
             cards={agentTestingCoverageCards}
           />
-          
+          <SectionDivider />
           <StepSection
             title="How we run your "
             highlight="AI integration testing engagement"
             steps={functionalTestingSteps}
           />
+          <SectionDivider />
 
           <AgenticAiEvaluationSection
             ariaLabel="AI integration testing evaluation criteria"
