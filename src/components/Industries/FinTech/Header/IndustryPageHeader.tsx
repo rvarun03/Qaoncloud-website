@@ -7,6 +7,8 @@ type IndustryPageHeaderProps = {
   tag: string
   title: string
   description: ReactNode
+  secondaryHeading?: ReactNode
+  secondaryDescription?: ReactNode
   imageSrc: string
   imageAlt: string
   buttonText?: string
@@ -20,6 +22,8 @@ const IndustryPageHeader = ({
   tag,
   title,
   description,
+  secondaryHeading,
+  secondaryDescription,
   imageSrc,
   imageAlt,
   buttonText = "Talk To An Expert",
@@ -54,7 +58,22 @@ const IndustryPageHeader = ({
         <h1 className={styles.title}>{title}</h1>
 
         {/* Description */}
-        <p className={styles.description}>{description}</p>
+        <p
+          className={`${styles.description} ${
+            secondaryHeading || secondaryDescription ? styles.descriptionWithSecondary : ''
+          }`}
+        >
+          {description}
+        </p>
+
+        {(secondaryHeading || secondaryDescription) && (
+          <div className={styles.secondaryContent}>
+            {secondaryHeading && <h2 className={styles.secondaryHeading}>{secondaryHeading}</h2>}
+            {secondaryDescription && (
+              <p className={styles.secondaryDescription}>{secondaryDescription}</p>
+            )}
+          </div>
+        )}
 
         <div className={styles.buttons}>
           <Button

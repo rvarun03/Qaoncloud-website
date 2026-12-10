@@ -124,9 +124,38 @@
     margin-bottom: var(--button-top-margin);
     max-width: 1100px; 
     font-size: var(--text-h4);
+    font-weight: 400;
     letter-spacing: var( --header-letter-spacing);
     
  }
+
+.descriptionWithSecondary {
+  margin-bottom: 1.25rem;
+}
+
+.secondaryContent {
+  max-width: 1100px;
+  margin: 0 auto var(--button-top-margin);
+}
+
+.secondaryHeading {
+  margin: 0 0 0.75rem;
+  color: #fff;
+  font-size: var(--text-h3);
+  font-weight: 500;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  letter-spacing: var(--header-letter-spacing);
+}
+
+.secondaryDescription {
+  max-width: 1100px;
+  margin: 0 auto;
+  color: #cbd5e1;
+  font-size: var(--text-h4);
+  font-weight: 400;
+  letter-spacing: var(--header-letter-spacing);
+}
 
 /* Header CTAs */
 .buttons {
@@ -186,6 +215,14 @@
     object-fit: cover;
   }
   .description{
+    max-width: 900px;
+  }
+
+  .secondaryContent {
+    max-width: 900px;
+  }
+
+  .secondaryDescription {
     max-width: 900px;
   }
 

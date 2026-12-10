@@ -54,7 +54,7 @@ export default function Home() {
           <div>
 
           </div>
-          <ClientSlider heading="We’ve helped 60+ global teams ship with confidence " />
+          <ClientSlider heading="Trusted by 60+ global teams" />
           <SectionDivider />
           <QualityAssurance
             title="Your engineers aren’t stalling releases."

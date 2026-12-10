@@ -18,7 +18,7 @@ import StepSection, { FlowIcon, type ServiceStep } from '@/components/Services/S
 import WhatYouGetSection, { type FunctionalTestingDeliverable } from '@/components/FunctionalTesting/WhatYouGetSection/WhatYouGetSection'
 import AiTestingEffectivenessSection, { type AiTestingCapability } from '@/components/FunctionalTesting/AiTestingEffectivenessSection/AiTestingEffectivenessSection'
 import CaseStudiesSection from '@/components/FunctionalTesting/CaseStudiesSection/CaseStudiesSection'
-import { functionalTestingCaseStudies } from '@/data/functionalTestingCaseStudies'
+import { crossplatformTestingCaseStudies } from '@/data/crossplatformTestingCaseStudies'
 
 const pageTitle = " Cross Platform Testing Services | QAonCloud";
 const pageDescription =
@@ -267,7 +267,7 @@ export default function page() {
                 
 
               }
-              imageSrc="/Images/FunctionalTesting/FunctionalTesting-Banner.png"
+              imageSrc="/Images/CrossPlatformTesting/CrossPlatformTesting_resized.png"
               imageAlt="FinTech Card"
               secondaryButtonText="See How We Work"
               secondaryButtonHref="/How-we-work"
@@ -302,7 +302,13 @@ export default function page() {
           </ContentWrapper>
           <SectionDivider />
           <ContentWrapper>
-            <AiTestingEffectivenessSection capabilities={aiTestingCapabilities} />
+            <AiTestingEffectivenessSection
+              title="How"
+              highlight="AI"
+              trailingText="makes cross platform testing more effective"
+              description="AI doesn't just run your app on more devices. It knows where platforms actually diverge."
+              capabilities={aiTestingCapabilities}
+            />
           </ContentWrapper>
           <SectionDivider />
            <ContentWrapper>
@@ -313,7 +319,7 @@ export default function page() {
             <CaseStudiesSection
               heading="Real outcomes."
               highlightedHeading="Real teams."
-              caseStudies={functionalTestingCaseStudies}
+              caseStudies={crossplatformTestingCaseStudies}
             />
           </ContentWrapper>
           <FAQs

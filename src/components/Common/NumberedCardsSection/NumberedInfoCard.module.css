@@ -1,0 +1,44 @@
+.card {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 2rem;
+  box-sizing: border-box;
+  
+  border-radius: 10px;
+  background: linear-gradient(260.89deg, #1A1B1D -37.57%, #0C0D0F 100%);
+  border: 1px solid #292929;
+  
+
+}
+
+.number,
+.footer {
+  margin: 0;
+  color: #FFA726 !important;
+}
+
+.heading {
+  margin: 1.25rem 0 0;
+}
+
+.description {
+  margin: 0.875rem 0 0;
+  max-width: none;
+}
+
+.footer {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  font-size: 0.875rem;
+  color: #FF8641;
+
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 1.5rem;
+  }
+}

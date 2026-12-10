@@ -1,144 +1,134 @@
 .wrapper {
   position: relative;
-  padding-bottom: var(--padding-bottom);
-  margin-top: var(--section-header-margin);
+  max-width: var(--width-lg);
+  margin: var(--section-header-margin) auto 0;
+  padding: 0 2rem var(--padding-bottom);
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .container {
-  max-width: 100%;
-  margin: 0 auto;
-  padding: 0 24px;
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 68px 50px 80px;
+  border-radius: 40px;
+  background: #141414;
 }
 
 .heading {
-  font-size: clamp(17.5px, 1.5vw, 24px);
-  text-align: center;
-  color: #fff;
-  margin-bottom: 3rem;
-  letter-spacing: -1px;
-  line-height: 100%;
-}
-
-/* ── Slider Container (arrows + logos) ── */
-.sliderContainer {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  padding: 0 1rem;
-  box-sizing: border-box;  /* ← add this */
-}
-
-/* ── Marquee ── */
-.marquee {
-  flex: 1;
-  overflow: hidden;
   position: relative;
-  min-width: 0;
+  z-index: 1;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(17.5px, 1.5vw, 24px);
+  line-height: 100%;
+  letter-spacing: -1px;
+  text-align: center;
+}
+
+.marquee {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin-top: 110px;
+  overflow: hidden;
 }
 
 .track {
   display: flex;
-  gap: 40px;
   width: max-content;
-  transition: transform 0.4s ease;
+  animation: scrollLogos 55s linear infinite;
+  will-change: transform;
 }
 
-/* ── Logo Card ── */
-.logoCard {
-  position: relative;
-  min-width: 220px;
-  height: 70px;
-  padding: 0.5rem 1.25rem;
+.logoGroup {
   display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: clamp(3rem, 5vw, 5.5rem);
+  padding-right: clamp(3rem, 5vw, 5.5rem);
+}
+
+.logoCard {
+  display: flex;
+  width: clamp(110px, 10.5vw, 150px);
+  height: 70px;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(180deg, #D5D5D5 1%, #ffffff 100%);
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(6px);
-  transition: border 0.3s ease, background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .logo {
-  height: 50px;
-  width: auto;
-  filter: saturate(1.6) brightness(0.88);
-  transition: filter 0.3s ease, transform 0.3s ease;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
-/* ── Arrow Buttons ── */
-.arrowBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  min-width: 36px;
-  flex-shrink: 0;
-  background: rgba(59, 130, 246, 0.15);
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  border-radius: 50%;
-  color: #3b82f6;
-  font-size: 1.2rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  z-index: 2;
+.lightOnDark {
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
 }
 
-.arrowBtn:hover:not(:disabled) {
-  background: #3b82f6;
-  color: white;
-}
-
-.arrowBtn:disabled {
-  opacity: 0.3;
-  cursor: not-allowed;
-}
-
-/* ── Mobile ── */
-@media (max-width: 700px) {
-  .sliderContainer {
-    max-width: 440px;
-    margin: 0 auto;
-    gap: 8px;
-    overflow: hidden;
-    justify-content: center;
-    align-items: center;
+@keyframes scrollLogos {
+  to {
+    transform: translateX(-50%);
   }
-   .wrapper {
-    overflow: visible;   /* ← ensure no clipping */
-  }
-  .marquee {
-    overflow: hidden;
-    flex: 1 1 0;
-    min-width: 0;
-  }
+}
 
+.track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
   .track {
-    gap: 0;
-    width: 100%;
-    display: flex;
-    flex-wrap: nowrap;
+    animation: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .wrapper {
+    margin-top: 4rem;
+    padding: 0 1.25rem 3.5rem;
   }
 
-  /* One full card is visible between the two navigation buttons. */
+  .container {
+    padding: 3.75rem 2rem;
+    border-radius: 28px;
+  }
+
+  .marquee {
+    margin-top: 5rem;
+  }
+
+  .logoGroup {
+    gap: 3.5rem;
+    padding-right: 3.5rem;
+  }
+
   .logoCard {
-    flex-shrink: 0;
-    box-sizing: border-box;
-    width: 100%;
-    min-width: 100%;
-    height: 68px;
-    padding: 10px 16px;
+    width: 130px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 3rem 1.5rem;
+    border-radius: 22px;
   }
 
-  .logo {
-    height: 36px;
-    width: auto;
-    max-width: 100%;
-    mix-blend-mode: multiply;
-    filter: saturate(1.4) brightness(0.92);
+  .marquee {
+    margin-top: 4rem;
   }
 
+  .logoGroup {
+    gap: 2.5rem;
+    padding-right: 2.5rem;
+  }
+
+  .logoCard {
+    width: 115px;
+    height: 54px;
+  }
 }

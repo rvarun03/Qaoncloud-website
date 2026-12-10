@@ -18,7 +18,7 @@ import StepSection, { FlowIcon, type ServiceStep } from '@/components/Services/S
 import WhatYouGetSection, { type FunctionalTestingDeliverable } from '@/components/FunctionalTesting/WhatYouGetSection/WhatYouGetSection'
 import AiTestingEffectivenessSection, { type AiTestingCapability } from '@/components/FunctionalTesting/AiTestingEffectivenessSection/AiTestingEffectivenessSection'
 import CaseStudiesSection from '@/components/FunctionalTesting/CaseStudiesSection/CaseStudiesSection'
-import { functionalTestingCaseStudies } from '@/data/functionalTestingCaseStudies'
+import { functionalTestingCaseStudies } from '@/data/integrationTestingCaseStudies'
 
 const pageTitle = "Integration & API Testing Services | QAonCloud";
 const pageDescription =
@@ -267,7 +267,7 @@ export default function page() {
                 
 
               }
-              imageSrc="/Images/FunctionalTesting/FunctionalTesting-Banner.png"
+              imageSrc="/Images/IntegrationTesting/Integration-Testing.png"
               imageAlt="FinTech Card"
               secondaryButtonText="See How We Work"
               secondaryButtonHref="/How-we-work"
@@ -302,7 +302,13 @@ export default function page() {
           </ContentWrapper>
           <SectionDivider />
           <ContentWrapper>
-            <AiTestingEffectivenessSection capabilities={aiTestingCapabilities} />
+            <AiTestingEffectivenessSection
+              title="How"
+              highlight="AI"
+              trailingText="makes integration testing more effective"
+              description="AI doesn't just call your endpoints. It understands how your systems depend on each other."
+              capabilities={aiTestingCapabilities}
+            />
           </ContentWrapper>
           <SectionDivider />
            <ContentWrapper>

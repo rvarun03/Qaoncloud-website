@@ -1,0 +1,37 @@
+.section {
+  position: relative;
+}
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: var(--section-header-margin);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.groupHeading {
+  margin: 0;
+  font-family: var(--font-primary);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
+  line-height: var(--line-tight);
+  letter-spacing: var(--header-letter-spacing);
+  color: #3193E8;
+  text-align: left;
+}
+
+.chipList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
