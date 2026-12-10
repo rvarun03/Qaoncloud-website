@@ -12,6 +12,8 @@ import { Binoculars, CircleCheck, FileChartColumn, Paintbrush, TriangleAlert } f
 import AgenticAiEvaluationSection from '@/components/AgenticAiTesting/AgenticAiEvaluationSection';
 import IndustryPageHeader from '@/components/Industries/FinTech/Header/IndustryPageHeader';
 import SectionDivider from '@/components/Common/SectionDivider/SectionDivider';
+import ComparisonTable, { ComparisonRow } from '@/components/Industries/ComparisonTable/Comparisontable';
+import { ContentWrapper } from '@/components/Common/ContentWrapper/ContentWrapper';
 
 const agentTestingCoverageCards: NumberedInfoCardProps[] = [
   {
@@ -165,6 +167,29 @@ const functionalTestingSteps: ServiceStep[] = [
     icon: FileChartColumn,
   },
 ]
+
+const fintechRows: ComparisonRow[] = [
+  {
+    alternative: "In-house QA team",
+    problem: "Takes months to hire. Still misses bugs because they're too close to the code. No AI layer to find the gaps.",
+    difference: "Productive in weeks. AI finds coverage gaps your team can't see. Measurable defect reduction from month one.",
+  },
+  {
+    alternative: "Offshore QA vendors",
+    problem: "Junior testers following scripts. They log what failed — they don't tell you what's at risk.",
+    difference: "Senior engineers backed by AI. We reduce your escaped defect rate and prove it in your metrics.",
+  },
+  {
+    alternative: "AI testing tools alone",
+    problem: "Great at generating test cases. Terrible at knowing which ones matter.",
+    difference: "AI handles test intelligence. Engineers handle judgment. You get both.",
+  },
+  {
+    alternative: "Your engineers doing QA",
+    problem: "Your most expensive people doing work that isn't their job. Features don't ship. Bugs still escape.",
+    difference: "Free your engineers to build. We deliver fewer production bugs and higher coverage — with people and AI built for it.",
+  },
+];
 
 export const metadata: Metadata = {
   title: 'Agentic AI Testing | QAonCloud',
@@ -327,6 +352,10 @@ export default function AgenticAiTestingPage() {
               disclaimer: 'These are illustrative numbers, not client results or QAonCloud performance claims',
             }}
           />
+          <ContentWrapper>
+            <ComparisonTable title="Here’s why " highlight="teams choose us" rows={fintechRows} />
+          </ContentWrapper>
+
         </div>
       </div>
     </div>

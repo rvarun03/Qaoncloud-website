@@ -12,6 +12,21 @@ import { Binoculars, CircleCheck, FileChartColumn, Paintbrush, TriangleAlert } f
 import AgenticAiEvaluationSection from '@/components/AgenticAiTesting/AgenticAiEvaluationSection';
 import IndustryPageHeader from '@/components/Industries/FinTech/Header/IndustryPageHeader';
 import SectionDivider from '@/components/Common/SectionDivider/SectionDivider';
+import ResultsStatsSection, { type ResultStat } from '@/components/Portfolio/ResultsStatsSection/ResultsStatsSection';
+import FindProjectsSection, { type ChipGroup } from '@/components/Portfolio/FindProjectsSection/FindProjectsSection';
+
+const findProjectsGroups: ChipGroup[] = [
+  { heading: 'Industry', chips: ['Fintech', 'Healthcare', 'E-commerce', 'SaaS', 'Education', 'Logistics'] },
+  { heading: 'Service', chips: ['AI Testing', 'Test Automation', 'Functional Testing', 'Performance Testing', 'API Testing', 'Mobile Testing'] },
+  { heading: 'Tools', chips: ['Selenium', 'Playwright', 'Cypress', 'Appium', 'Postman', 'JMeter', 'k6'] },
+  { heading: 'Outcome', chips: ['Faster Releases', 'Fewer Defects', 'Better Test Coverage', 'Reduced Maintenance Effort'] },
+];
+
+const portfolioResultStats: ResultStat[] = [
+  { value: '[X]+', label: 'Projects Delivered' },
+  { value: '[X]', label: 'Industries Served' },
+  { value: '[X]+', label: 'Applications Tested' },
+];
 
 const agentTestingCoverageCards: NumberedInfoCardProps[] = [
   {
@@ -144,6 +159,22 @@ export default function AgenticAiTestingPage() {
               secondaryButtonHref="/How-we-work"
             />
           </div>
+          <ResultsStatsSection
+            ariaLabel="Results across our projects"
+            title="Results Across"
+            highlight="Our Projects"
+            description="Explore projects based on your industry, testing requirements, and technology preferences."
+            stats={portfolioResultStats}
+          />
+          <SectionDivider />
+          <FindProjectsSection
+            ariaLabel="Find projects relevant to your business"
+            title="Find Projects Relevant"
+            highlight="to Your Business"
+            description="Explore projects based on your industry, testing requirements, and technology preferences."
+            groups={findProjectsGroups}
+          />
+          <SectionDivider />
           <AgenticAiTestingSection
             ariaLabel="Agentic AI testing challenges"
             title="Your AI agent passed the demo. What happens when it"
