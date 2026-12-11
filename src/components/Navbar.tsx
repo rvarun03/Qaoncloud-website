@@ -5,13 +5,35 @@ import styles from './Navbar.module.css';
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { FiMenu, FiX, FiChevronDown, FiChevronUp } from 'react-icons/fi';
+import { FiMenu, FiX, FiChevronDown, FiChevronUp, FiChevronRight } from 'react-icons/fi';
 
+const serviceGroups = [
+  {
+    title: 'Testing Services',
+    links: [
+      { href: '/functional-testing-services', label: 'Functional Testing' },
+      { href: '/regression-testing-services', label: 'Regression Testing' },
+      { href: '/integration-testing-services', label: 'Integration Testing' },
+      { href: '/cross-browser-testing-services', label: 'Cross-Browser Testing' },
+      { href: '/cross-platform-testing-services', label: 'Cross-Platform Testing' },
+    ],
+  },
+  {
+    title: 'AI Services',
+    links: [
+      { href: '/agentic-ai-testing', label: 'Agentic AI Testing' },
+      { href: '/ai-strategy-testing', label: 'AI Strategy Testing' },
+      { href: '/ai-integration-testing', label: 'AI Integration Testing' },
+      { href: '/ai-test-automation', label: 'AI Test Automation' },
+    ],
+  },
+];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [showIndustries, setShowIndustries] = useState(false);
   const [showServices, setShowServices] = useState(false);
+  const [activeServiceGroup, setActiveServiceGroup] = useState<string | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const industriesRef = useRef<HTMLDivElement>(null);
   const servicesRef = useRef<HTMLDivElement>(null);
@@ -81,6 +103,10 @@ const Navbar = () => {
     }
   };
 
+  useEffect(() => {
+    if (!showServices) setActiveServiceGroup(null);
+  }, [showServices]);
+
   const closeMenu = () => {
     setIsOpen(false);
     setShowIndustries(false);
@@ -122,22 +148,35 @@ const Navbar = () => {
                   </span>
                 </button>
 
-                <div className={`${styles.industriesMenu} ${showServices ? styles.show : ''}`}>
-                  <Link href="/functional-testing-services" className={styles.industryLink} onClick={closeMenu}>
-                    Functional Testing
-                  </Link>
-                  <Link href="/regression-testing-services" className={styles.industryLink} onClick={closeMenu}>
-                    Regression Testing
-                  </Link>
-                  <Link href="/integration-testing-services" className={styles.industryLink} onClick={closeMenu}>
-                    Integration Testing
-                  </Link>
-                  <Link href="/cross-browser-testing-services" className={styles.industryLink} onClick={closeMenu}>
-                    Cross-Browser Testing
-                  </Link>
-                  <Link href="/cross-platform-testing-services" className={styles.industryLink} onClick={closeMenu}>
-                    Cross-Platform Testing
-                  </Link>
+                <div className={`${styles.industriesMenu} ${styles.servicesMenu} ${showServices ? styles.show : ''}`}>
+                  {serviceGroups.map((group) => {
+                    const isActive = activeServiceGroup === group.title;
+                    return (
+                      <div
+                        key={group.title}
+                        className={styles.menuGroup}
+                        onMouseEnter={() => !isMobile && setActiveServiceGroup(group.title)}
+                        onMouseLeave={() => !isMobile && setActiveServiceGroup(null)}
+                      >
+                        <button
+                          type="button"
+                          className={`${styles.industryLink} ${styles.menuGroupButton}`}
+                          aria-expanded={isActive}
+                          onClick={() => setActiveServiceGroup(isActive ? null : group.title)}
+                        >
+                          {group.title}
+                          <FiChevronRight size={14} className={styles.menuGroupChevron} aria-hidden="true" />
+                        </button>
+                        <div className={`${styles.subMenu} ${isActive ? styles.show : ''}`}>
+                          {group.links.map((link) => (
+                            <Link key={link.href} href={link.href} className={styles.industryLink} onClick={closeMenu}>
+                              {link.label}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>

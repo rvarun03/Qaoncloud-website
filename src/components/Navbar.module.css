@@ -226,6 +226,50 @@
   background: rgba(255, 255, 255, 0.08);
 }
 
+/* Services dropdown: group items open a flyout submenu on hover */
+.industriesMenu.servicesMenu {
+  white-space: nowrap;
+}
+
+.menuGroup {
+  position: relative;
+}
+
+.menuGroupButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.menuGroup:hover > .menuGroupButton {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.subMenu {
+  position: absolute;
+  top: -0.75rem;
+  left: 100%;
+  display: none;
+  flex-direction: column;
+  min-width: 220px;
+  padding: 0.75rem 0;
+  background: rgba(10, 10, 10, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  z-index: 10000;
+}
+
+.subMenu.show {
+  display: flex;
+}
+
 /* Mobile menu button — hidden by default */
 .menuButtonWrapper {
   display: none;
@@ -380,6 +424,37 @@
     padding: 0.5rem 0;
       color: #fff;
   }
+
+  /* Services submenus open inline on mobile */
+  .industriesMenu.servicesMenu.show {
+    white-space: normal;
+  }
+
+  .menuGroupButton {
+    padding: 0.5rem 0;
+  }
+
+  .menuGroupChevron {
+    transition: transform 0.2s ease;
+  }
+
+  .menuGroupButton[aria-expanded="true"] .menuGroupChevron {
+    transform: rotate(90deg);
+  }
+
+  .menuGroup:hover > .menuGroupButton {
+    background: none;
+  }
+
+  .subMenu {
+    position: static;
+    min-width: 0;
+    padding: 0 0 0 1rem;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
   .logoWrapper {
     position: static;
     display: flex;
