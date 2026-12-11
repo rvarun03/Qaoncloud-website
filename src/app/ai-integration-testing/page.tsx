@@ -14,7 +14,7 @@ import IndustryPageHeader from '@/components/Industries/FinTech/Header/IndustryP
 import SectionDivider from '@/components/Common/SectionDivider/SectionDivider';
 import ComparisonTable, { ComparisonRow } from '@/components/Industries/ComparisonTable/Comparisontable';
 import { ContentWrapper } from '@/components/Common/ContentWrapper/ContentWrapper';
-
+import FAQs from '@/components/Industries/FAQS/FAQs'
 
 const agentTestingCoverageCards: NumberedInfoCardProps[] = [
   {
@@ -171,24 +171,24 @@ const functionalTestingSteps: ServiceStep[] = [
 
 const fintechRows: ComparisonRow[] = [
   {
-    alternative: "In-house QA team",
-    problem: "Takes months to hire. Still misses bugs because they're too close to the code. No AI layer to find the gaps.",
-    difference: "Productive in weeks. AI finds coverage gaps your team can't see. Measurable defect reduction from month one.",
+    alternative: "Prompt-only or model-only testing",
+    problem: "Checks outputs in isolation but misses API errors, stale retrieval, and broken write-backs.",
+    difference: "We combine AI system integration testing, LLM integration testing, RAG pipeline testing, and AI workflow testing across your stack.",
   },
   {
-    alternative: "Offshore QA vendors",
-    problem: "Junior testers following scripts. They log what failed — they don't tell you what's at risk.",
-    difference: "Senior engineers backed by AI. We reduce your escaped defect rate and prove it in your metrics.",
+    alternative: "Unit tests written during development",
+    problem: "Often mock dependencies or test happy paths, missing real API quirks and edge cases.",
+    difference: "We test realistic interactions, error responses, and tricky cross-system scenarios.",
   },
   {
-    alternative: "AI testing tools alone",
-    problem: "Great at generating test cases. Terrible at knowing which ones matter.",
-    difference: "AI handles test intelligence. Engineers handle judgment. You get both.",
+    alternative: "Ad-hoc manual spot checks",
+    problem: "Hard to repeat across releases and easy to miss intermittent timeouts or data drift.",
+    difference: "We use automated AI integration testing and check logs, payloads, and data states systematically.",
   },
   {
-    alternative: "Your engineers doing QA",
-    problem: "Your most expensive people doing work that isn't their job. Features don't ship. Bugs still escape.",
-    difference: "Free your engineers to build. We deliver fewer production bugs and higher coverage — with people and AI built for it.",
+    alternative: "Siloed team handoffs",
+    problem: "Frontend, backend, data, and AI owners may assume another layer handled integration checks.",
+    difference: "We test across boundaries end to end so gaps between teams don't slip through.",
   },
 ];
 
@@ -248,8 +248,8 @@ export default function AgenticAiTestingPage() {
           />
           <SectionDivider />
           <NumberedCardsSection
-            heading="How we run your "
-            highlightedHeading="AI integration testing engagement"
+            heading="AI integration testing goes beyond prompt checks.  "
+            highlightedHeading="We test every handoff across your architecture."
             cards={agentTestingCoverageCards}
           />
           <SectionDivider />
@@ -334,6 +334,23 @@ export default function AgenticAiTestingPage() {
           <ContentWrapper>
             <ComparisonTable title="Here’s why " highlight="teams choose us" rows={fintechRows} />
           </ContentWrapper>
+          <FAQs
+            title="FAQs"
+            highlight=""
+            faqs={[
+              { question: "What is AI integration testing?", answer: "AI integration testing validates how AI models, prompts, retrieval pipelines, and AI features connect and exchange data with APIs, databases, external services, and enterprise applications. It focuses on system boundaries, AI data integration testing, error handling, and workflow behavior rather than isolated model responses." },
+              { question: "How is AI integration testing different from model or prompt testing?", answer: "Model and prompt testing focus on how the model responds to inputs. AI integration testing checks what happens around the model — API calls, authentication, data retrieval, schema validation, database updates, timeouts, and failures across connected systems." },
+              { question: "What parts of an AI stack do you test?", answer: "We test connections across LLM endpoints, vector and relational databases, data ingestion and retrieval pipelines, internal microservices, third-party APIs, webhooks, and downstream applications like CRMs or ticketing systems." },
+              { question: "Do you test RAG and vector database pipelines?", answer: "Yes. Through RAG pipeline testing, vector database testing, and AI data integration testing, we check document ingestion, chunking, metadata filtering, retrieval relevance, freshness when source data changes, and whether permission or access rules are respected during retrieval." },
+              { question: 'How do you test failures like API timeouts or rate limits?', answer: "We simulate slow responses, rate-limit errors, invalid payloads, and unavailable dependencies to verify whether the system retries appropriately, falls back cleanly, surfaces clear errors, and avoids corrupting data." },
+              { question: 'Can you test integrations with third-party APIs and legacy systems?', answer: "Yes. With third-party AI integration testing and AI API integration testing, we validate request/response contracts, authentication, data mapping, and error handling across modern REST/GraphQL/event APIs as well as older enterprise systems and databases." },
+              { question: 'How do you measure AI integration testing success?', answer: "We track test pass rates, API schema and status-code validation, retrieval accuracy and freshness, fault-handling behavior, permission compliance, and AI workflow testing completion against defined acceptance criteria."},
+              { question: 'How does AI integration testing fit with Agentic AI Testing and AI Strategy & Consulting?', answer: "AI Strategy & Consulting helps define architecture, priorities, and readiness before building; AI Integration Testing validates that your APIs, data pipelines, and system connections work reliably; and Agentic AI Testing focuses on autonomous tool selection, multi-step agent decisions, and agent safety controls." },
+              { question: 'How quickly can we get started?', answer: "Timelines depend on how many integrations, data sources, and workflows are in scope and how accessible test environments are. We start by reviewing your architecture and defining a focused integration test scope." },
+              { question: 'How does pricing work?', answer: "Pricing depends on the number of integrations and workflows, data and environment complexity, test coverage depth, and whether you need a one-time engagement or ongoing regression support. Contact us and we'll scope a plan that fits your needs." }
+            ]}
+          />
+          
         </div>
       </div>
     </div>

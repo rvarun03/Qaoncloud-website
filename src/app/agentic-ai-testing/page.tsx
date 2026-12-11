@@ -15,6 +15,7 @@ import SectionDivider from '@/components/Common/SectionDivider/SectionDivider';
 import { ContentWrapper } from '@/components/Common/ContentWrapper/ContentWrapper';
 import ComparisonTable from '@/components/Industries/ComparisonTable/Comparisontable';
 import { ComparisonRow } from '@/components/Industries/ComparisonTable/Comparisontable';
+import FAQs from '@/components/Industries/FAQS/FAQs'
 
 const agentTestingCoverageCards: NumberedInfoCardProps[] = [
   {
@@ -63,24 +64,24 @@ const agentTestingCoverageCards: NumberedInfoCardProps[] = [
 
 const fintechRows: ComparisonRow[] = [
   {
-    alternative: "In-house QA team",
-    problem: "Takes months to hire. Still misses bugs because they're too close to the code. No AI layer to find the gaps.",
-    difference: "Productive in weeks. AI finds coverage gaps your team can't see. Measurable defect reduction from month one.",
+    alternative: "Traditional chatbot testing",
+    problem: "Checks prompts and responses but misses tool execution and multi-step failures.",
+    difference: "We validate the complete agent lifecycle — from planning and tool calls to task completion.",
   },
   {
-    alternative: "Offshore QA vendors",
-    problem: "Junior testers following scripts. They log what failed — they don't tell you what's at risk.",
-    difference: "Senior engineers backed by AI. We reduce your escaped defect rate and prove it in your metrics.",
+    alternative: "LLM evaluation tools alone",
+    problem: "Evaluate response quality but may miss workflow execution, permission violations, and unsafe actions.",
+    difference: "We combine response evaluation with execution trace analysis, tool validation, and safety testing.",
   },
   {
-    alternative: "AI testing tools alone",
-    problem: "Great at generating test cases. Terrible at knowing which ones matter.",
-    difference: "AI handles test intelligence. Engineers handle judgment. You get both.",
+    alternative: "Manual testing",
+    problem: "Complex agent workflows have too many decision paths and failure combinations to validate manually.",
+    difference: "Structured, repeatable scenarios cover normal, edge, and adversarial conditions.",
   },
   {
-    alternative: "Your engineers doing QA",
-    problem: "Your most expensive people doing work that isn't their job. Features don't ship. Bugs still escape.",
-    difference: "Free your engineers to build. We deliver fewer production bugs and higher coverage — with people and AI built for it.",
+    alternative: "Developers testing their own agents",
+    problem: "Developers know the intended behaviour but may overlook unexpected interactions and assumptions.",
+    difference: "Independent QA engineers bring systematic validation and a fresh perspective.",
   },
 ];
 
@@ -112,32 +113,32 @@ const functionalTestingSteps: ServiceStep[] = [
     id: 1,
     label: 'Step 1',
     position: 'left',
-    title: 'Understand your product',
-    description: 'We learn your application inside out — features, user roles, business rules, integrations, and the edge cases that keep your team up at night. We define success metrics together: target defect rates, coverage thresholds, the flows that matter most.',
+    title: 'Understand your agent architecture',
+    description: 'We learn how your agent operates — its underlying model, system instructions, available tools, permissions, memory, integrations, and intended workflows. We identify critical use cases and define what successful and safe execution looks like.',
     icon: Binoculars,
   },
   {
     id: 2,
     label: 'Step 2',
     position: 'right',
-    title: 'Map critical user flows',
-    description: 'Every path a user can take, from onboarding to checkout. Each flow prioritised by business impact and historical defect density. Not guesswork — data.',
+    title: 'Map tool calls and agent workflows',
+    description: 'We document the tools your agent can access, the actions it can perform, and the decisions it makes at every stage. We map multi-step workflows, dependencies, conditional branches, and potential failure points.',
     icon: FlowIcon,
   },
   {
     id: 3,
     label: 'Step 3',
     position: 'left',
-    title: 'AI-powered test design + engineering review',
-    description: 'AI generates risk-weighted test cases across positive paths, negative paths, boundary values, and edge cases. Engineers review, refine, and add the domain-specific scenarios only someone who knows your product would think of.',
+    title: 'Design scenarios and execute agent tests',
+    description: 'We create test scenarios covering tool selection, argument validation, workflow execution, context retention, safety boundaries, and exception handling. Tests include normal requests, edge cases, adversarial inputs, and unexpected tool responses.',
     icon: Paintbrush,
   },
   {
     id: 4,
     label: 'Step 4',
     position: 'right',
-    title: 'Execute, measure and improve',
-    description: 'Tests run against your staging environment every cycle. You get reporting — not just pass/fail, but coverage progress, defect trends, and risk flags. Each cycle feeds back into the AI, making coverage smarter over time.',
+    title: 'Evaluate, report, and improve',
+    description: 'We analyse execution traces, tool call sequences, intermediate decisions, and final outputs. Each cycle identifies reliability gaps, safety risks, and areas for improvement. Regression tests help validate that agent behaviour remains consistent as prompts, models, tools, and workflows evolve.',
     icon:   FileChartColumn,
   },
 ]
@@ -160,9 +161,9 @@ export default function AgenticAiTestingPage() {
             <IndustryPageHeader
               tag="AGENTIC AI TESTING"
               title="Your AI agent works. Can you trust its decisions?"
-              description="An AI agent can answer a question correctly and still fail the task. It might call the wrong tool, skip a critical step, use incorrect data, or take an action it shouldn't."
-              secondaryHeading="Traditional testing checks what AI says. Agentic AI testing checks what AI does."
-              secondaryDescription="QAonCloud tests tool calling, multi-step agent workflows, decision-making, and safety controls to make sure your AI agents behave reliably, safely, and as intended — even when things don't go according to plan."
+              description=" An AI agent can answer a question correctly and still fail the task — calling the wrong tool, skipping a step, using bad data, or taking unsafe actions."
+              secondaryHeading="Traditional testing checks what AI says; agentic AI testing checks what AI does."
+              secondaryDescription="QAonCloud tests tool calling, multi-step workflows, decision-making, and safety controls so your agents behave reliably even when things go off-script."
               imageSrc="/Images/IntegrationTesting/Integration-Testing.png"
               imageAlt="AI agent workflow visualisation"
               buttonText="Talk To An Expert"
@@ -204,8 +205,8 @@ export default function AgenticAiTestingPage() {
           />
           <SectionDivider />
           <StepSection
-                        title="How we design and execute "
-                        highlight="functional tests"
+                        title="How we test your "
+                        highlight="agentic AI systems"
                         steps={functionalTestingSteps}
                       />
           <SectionDivider />
@@ -246,6 +247,22 @@ export default function AgenticAiTestingPage() {
           <ContentWrapper>
             <ComparisonTable title="Here’s why " highlight="teams choose us" rows={fintechRows} />
           </ContentWrapper>
+          <FAQs
+            title="FAQs"
+            highlight=""
+            faqs={[
+              { question: "What is agentic AI testing?", answer: "Agentic AI testing validates AI systems that independently plan tasks, make decisions, interact with external tools, and execute multi-step workflows. It goes beyond checking responses to evaluate tool calls, execution paths, safety controls, and task completion." },
+              { question: "How is agentic AI testing different from chatbot testing?", answer: "Chatbot testing focuses primarily on conversational accuracy and response quality. Agentic AI testing evaluates what happens when AI takes action — calling APIs, accessing data, executing workflows, and making decisions across multiple steps. Both are important, but agentic systems need additional layers of validation." },
+              { question: "What is tool calling testing?", answer: "Tool calling testing validates whether an AI agent selects the correct tool, passes accurate arguments, handles tool responses, and takes the appropriate next action. It also checks how the agent responds when a tool fails or returns unexpected data." },
+              { question: "How do you test multi-step AI agent workflows?", answer: "We create end-to-end scenarios that validate the complete workflow, including planning, tool selection, intermediate decisions, execution order, and final task completion. We also test failures, conditional branches, retries, and recovery paths." },
+              { question: 'How do you test AI agent safety?', answer: "We evaluate prompt injection resistance, permission boundaries, sensitive data handling, unauthorised tool access, approval requirements, and policy compliance. We also test whether agents stop safely when they encounter restricted or ambiguous requests." },
+              { question: 'Can you test agents built using different frameworks?', answer: "Yes. Testing scope can be adapted to the agent architecture, available interfaces, tools, and workflows. We assess the implementation and define an appropriate testing strategy for the system." },
+              { question: 'How do you measure agent performance?', answer: "We measure task completion accuracy, tool selection accuracy, argument correctness, workflow reliability, recovery effectiveness, response accuracy, and safety compliance. The evaluation criteria are mapped to the agent's intended behaviour and business requirements."},
+              { question: 'Do you test agents that use external APIs and third-party tools?', answer: "Yes. We validate agent interactions with APIs, databases, CRMs, browsers, and other integrated services. Testing covers request construction, response handling, dependency failures, and data consistency across the workflow." },
+              { question: 'How quickly can you start?', answer: "The timeline depends on agent complexity, the number of tools, workflow coverage, and safety requirements. We begin with an assessment of your agent architecture and define a focused testing scope." },
+              { question: 'How does pricing work?', answer: "Pricing depends on the number of agents, tool integrations, workflow complexity, evaluation requirements, and testing frequency. Book a discovery call and we'll define a scope that fits your requirements." }
+            ]}
+          />
         </div>
       </div>
     </div>

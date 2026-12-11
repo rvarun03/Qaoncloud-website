@@ -14,6 +14,7 @@ import IndustryPageHeader from '@/components/Industries/FinTech/Header/IndustryP
 import SectionDivider from '@/components/Common/SectionDivider/SectionDivider';
 import ComparisonTable, { ComparisonRow } from '@/components/Industries/ComparisonTable/Comparisontable';
 import { ContentWrapper } from '@/components/Common/ContentWrapper/ContentWrapper';
+import FAQs from '@/components/Industries/FAQS/FAQs'
 
 const agentTestingCoverageCards: NumberedInfoCardProps[] = [
   {
@@ -146,8 +147,8 @@ const functionalTestingSteps: ServiceStep[] = [
     id: 2,
     label: 'Step 2',
     position: 'right',
-    title: 'Assess readiness across six areas',
-    description: 'We review data, infrastructure, integrations, existing tools, and organisational capabilities. Each area is rated, with findings and evidence.',
+    title: 'Assess readiness across eight areas',
+    description: ' We review business, data, technology, quality, security, and operational capabilities, along with use case fit and vendor options. Each area is rated, with findings and evidence.',
     icon: FlowIcon,
   },
   {
@@ -162,32 +163,32 @@ const functionalTestingSteps: ServiceStep[] = [
     id: 4,
     label: 'Step 4',
     position: 'right',
-    title: 'Build the strategy roadmap',
-    description: 'We create a phased roadmap with recommended initiatives, technical direction, priorities, dependencies, and success criteria.',
+    title: 'Build the roadmap and hand over',
+    description: 'We create a phased roadmap with recommended initiatives, technical direction, priorities, dependencies, and success criteria. We then present findings, the roadmap, and a pilot plan to your team and leadership. Where you need it, our AI testing services can validate what your team builds.',
     icon: FileChartColumn,
   },
 ]
 
 const fintechRows: ComparisonRow[] = [
   {
-    alternative: "In-house QA team",
-    problem: "Takes months to hire. Still misses bugs because they're too close to the code. No AI layer to find the gaps.",
-    difference: "Productive in weeks. AI finds coverage gaps your team can't see. Measurable defect reduction from month one.",
+    alternative: "Generic AI consultants",
+    problem: "Recommend use cases without considering how AI fails or how it will be validated.",
+    difference: "We build evaluation and release criteria into the strategy from the start.",
   },
   {
-    alternative: "Offshore QA vendors",
-    problem: "Junior testers following scripts. They log what failed — they don't tell you what's at risk.",
-    difference: "Senior engineers backed by AI. We reduce your escaped defect rate and prove it in your metrics.",
+    alternative: "QA maturity consulting",
+    problem: "Assesses testing processes but not AI-specific risks.",
+    difference: "We assess AI readiness alongside quality readiness.",
   },
   {
-    alternative: "AI testing tools alone",
-    problem: "Great at generating test cases. Terrible at knowing which ones matter.",
-    difference: "AI handles test intelligence. Engineers handle judgment. You get both.",
+    alternative: "Tool vendors",
+    problem: "Advice often favours their own products.",
+    difference: "We evaluate options against your requirements.",
   },
   {
-    alternative: "Your engineers doing QA",
-    problem: "Your most expensive people doing work that isn't their job. Features don't ship. Bugs still escape.",
-    difference: "Free your engineers to build. We deliver fewer production bugs and higher coverage — with people and AI built for it.",
+    alternative: "In-house teams alone",
+    problem: "Close to the project, so assumptions can go unchallenged.",
+    difference: "We bring an independent view and a structured assessment.",
   },
 ];
 
@@ -254,8 +255,8 @@ export default function AgenticAiTestingPage() {
           />
           <SectionDivider />
           <StepSection
-            title="How we design and execute "
-            highlight="functional tests"
+            title="How we run your "
+            highlight="AI strategy and consulting engagement"
             steps={functionalTestingSteps}
           />
           <SectionDivider />
@@ -355,6 +356,22 @@ export default function AgenticAiTestingPage() {
           <ContentWrapper>
             <ComparisonTable title="Here’s why " highlight="teams choose us" rows={fintechRows} />
           </ContentWrapper>
+          <FAQs
+            title="FAQs"
+            highlight=""
+            faqs={[
+              { question: "What are AI strategy and consulting services?", answer: "AI strategy and consulting services help organisations identify where AI creates business value, assess readiness, evaluate technology options, and build a roadmap for adoption. You get a prioritised plan with quality, risk, and governance controls, not just a list of tools." },
+              { question: "What does an AI readiness assessment include?", answer: "It reviews business use cases, data, infrastructure, integrations, quality requirements, security, governance, and team capabilities. You receive findings, a readiness view, and recommended actions." },
+              { question: "What is AI use case prioritization?", answer: " It is a structured way to rank AI opportunities by business impact, feasibility, effort, and risk. It helps you decide which initiative to pilot first and which to defer, instead of funding the most exciting idea by default." },
+              { question: "What is AI governance, and why does it matter before a pilot?", answer: " AI governance defines who owns AI decisions, how risks are controlled, and what rules apply to data, privacy, and security. Setting it early avoids late-stage surprises that can block a launch." },
+              { question: 'What is an AI evaluation framework?', answer: "It is the set of quality benchmarks, evaluation methods, and release criteria that define when an AI feature is ready for production. It replaces opinion with measurable evidence." },
+              { question: 'Who are AI consulting services for?', answer: " They suit teams planning to add AI to a product, process, or QA practice, and organisations that already have AI pilots but lack evaluation criteria, governance, or a roadmap to scale." },
+              { question: 'Can you help us choose AI models, platforms, or architecture?', answer: "Yes. We evaluate models, platforms, tools, and integration options against your business and technical requirements. Because we don't sell AI products, our recommendations are not tied to a vendor."},
+              { question: 'Can you assess AI work that is already underway?', answer: "Yes. We can review existing pilots and prototypes for readiness gaps, risks, and missing evaluation criteria, then recommend what to fix before scaling." },
+              { question: 'Does QAonCloud help with AI implementation?', answer: "This service covers assessment, consulting, technical guidance, and roadmap development. QAonCloud advises and validates rather than builds AI systems. Once your roadmap is set, our AI Integration Testing and Agentic AI Testing services can validate what your team builds." },
+              { question: 'How long does it take, and how much does it cost?', answer: "A focused AI readiness assessment typically takes [add range, e.g. 2 to 4 weeks]. Pricing depends on the assessment scope, number of use cases, systems, and stakeholders. Contact our team and we'll define a scope that fits your requirements." }
+            ]}
+          />
 
         </div>
       </div>
