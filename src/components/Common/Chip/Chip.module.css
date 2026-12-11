@@ -6,7 +6,7 @@
   background: #050505;
   border: 1px solid #3A3A3A;
   box-shadow: 0px 8px 10px -6px #1C398E1A, 0px 20px 25px -5px #1C398E1A;
-  font-family: var(--font-secondary);
+  font-family: var(--font-Inter);
   font-size: var(--text-body);
   font-weight: var(--weight-regular);
   line-height: var(--line-para);

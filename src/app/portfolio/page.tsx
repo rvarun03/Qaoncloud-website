@@ -14,6 +14,7 @@ import IndustryPageHeader from '@/components/Industries/FinTech/Header/IndustryP
 import SectionDivider from '@/components/Common/SectionDivider/SectionDivider';
 import ResultsStatsSection, { type ResultStat } from '@/components/Portfolio/ResultsStatsSection/ResultsStatsSection';
 import FindProjectsSection, { type ChipGroup } from '@/components/Portfolio/FindProjectsSection/FindProjectsSection';
+import CaseStudiesSection, { type CaseStudy } from '@/components/Portfolio/CaseStudiesSection/CaseStudiesSection';
 
 const findProjectsGroups: ChipGroup[] = [
   { heading: 'Industry', chips: ['Fintech', 'Healthcare', 'E-commerce', 'SaaS', 'Education', 'Logistics'] },
@@ -26,6 +27,69 @@ const portfolioResultStats: ResultStat[] = [
   { value: '[X]+', label: 'Projects Delivered' },
   { value: '[X]', label: 'Industries Served' },
   { value: '[X]+', label: 'Applications Tested' },
+];
+
+const caseStudies: CaseStudy[] = [
+  {
+    category: 'Test Automation',
+    title: '[How a Client Reduced Regression Testing Time]',
+    industry: '[Industry]',
+    challenge: 'Manual regression testing delayed frequent releases.',
+    approach: 'Automated critical workflows and integrated test execution into CI/CD.',
+    tools: '[Verified tools]',
+    outcome: 'Regression time reduced from [X] to [Y].',
+    href: '#',
+  },
+  {
+    category: 'AI Integration Testing',
+    title: '[How AI Integration Testing Improved Application Reliability]',
+    industry: '[Industry]',
+    challenge: 'AI responses and connected application workflows needed validation.',
+    approach: 'Tested AI APIs, response handling, integrations, and failure scenarios.',
+    tools: '[Verified tools]',
+    outcome: '[Verified measurable result]',
+    href: '#',
+  },
+  {
+    category: 'Agentic AI Testing',
+    title: '[Validating Multi-Step AI Agent Workflows]',
+    industry: '[Industry]',
+    challenge: 'AI agents needed to execute tools and complete multi-step tasks reliably.',
+    approach: 'Evaluated tool selection, workflow execution, decision-making, and failure handling.',
+    tools: '[Verified tools]',
+    outcome: '[Verified measurable result]',
+    href: '#',
+  },
+  {
+    category: 'Performance Testing',
+    title: '[How Performance Testing Prepared a Platform for Higher Traffic]',
+    industry: '[Industry]',
+    challenge: 'Application performance needed validation under peak traffic.',
+    approach: 'Conducted load and stress testing using realistic traffic scenarios.',
+    tools: '[Verified tools]',
+    outcome: '[Verified capacity and response-time result]',
+    href: '#',
+  },
+  {
+    category: 'Functional Testing',
+    title: '[Improving Application Quality Through Functional Testing]',
+    industry: '[Industry]',
+    challenge: '[Challenge]',
+    approach: '[QA Approach]',
+    tools: '[Verified tools]',
+    outcome: '[Outcome]',
+    href: '#',
+  },
+  {
+    category: '[Category]',
+    title: '[Improving Mobile Application Quality ...]',
+    industry: '[Industry]',
+    challenge: '[Challenge]',
+    approach: '[QA Approach]',
+    tools: '[Verified tools]',
+    outcome: '[Outcome]',
+    href: '#',
+  },
 ];
 
 const agentTestingCoverageCards: NumberedInfoCardProps[] = [
@@ -173,6 +237,14 @@ export default function AgenticAiTestingPage() {
             highlight="to Your Business"
             description="Explore projects based on your industry, testing requirements, and technology preferences."
             groups={findProjectsGroups}
+          />
+          <SectionDivider />
+          <CaseStudiesSection
+            ariaLabel="Case studies"
+            title="Case Studies That"
+            highlight="Show Real Results"
+            description="See how we've helped teams solve testing challenges, ship faster, and release with confidence."
+            caseStudies={caseStudies}
           />
           <SectionDivider />
           <AgenticAiTestingSection

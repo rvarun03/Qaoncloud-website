@@ -14,6 +14,8 @@ import IndustryPageHeader from '@/components/Industries/FinTech/Header/IndustryP
 import SectionDivider from '@/components/Common/SectionDivider/SectionDivider';
 import ComparisonTable, { ComparisonRow } from '@/components/Industries/ComparisonTable/Comparisontable';
 import { ContentWrapper } from '@/components/Common/ContentWrapper/ContentWrapper';
+import { Banner } from '@/components/Common/Banner/Banner';
+import ClientSlider from '@/components/Common/Slider/Slider'
 
 const agentTestingCoverageCards: NumberedInfoCardProps[] = [
   {
@@ -217,6 +219,8 @@ export default function AgenticAiTestingPage() {
               secondaryButtonText="See How We Work"
               secondaryButtonHref="/How-we-work"
             />
+            <ClientSlider heading="Trusted by 60+ global teams" />
+                      <SectionDivider />
           <AgenticAiTestingSection
             ariaLabel="AI Strategy and Consulting challenges"
             title="Your AI pilot looked promising. What happens when you "
@@ -241,12 +245,6 @@ export default function AgenticAiTestingPage() {
             accentColor="#00FF59"
           />
           <SectionDivider />
-          <AgenticAiEvidenceSection
-            ariaLabel="Evidence you can act on"
-            title="What you Get"
-            cards={agenticAiEvidenceCards}
-          />
-          <SectionDivider />
           <NumberedCardsSection
             heading="Test automation using AI does more than draft scripts. "
             highlightedHeading="We review every step that shapes your suite."
@@ -257,6 +255,12 @@ export default function AgenticAiTestingPage() {
             title="How we design and execute "
             highlight="functional tests"
             steps={functionalTestingSteps}
+          />
+          <SectionDivider />
+          <AgenticAiEvidenceSection
+            ariaLabel="Evidence you can act on"
+            title="What you Get"
+            cards={agenticAiEvidenceCards}
           />
           <SectionDivider />
           <AgenticAiEvaluationSection
@@ -352,8 +356,24 @@ export default function AgenticAiTestingPage() {
               disclaimer: 'These are illustrative numbers, not client results or QAonCloud performance claims',
             }}
           />
+          <SectionDivider />
           <ContentWrapper>
             <ComparisonTable title="Here’s why " highlight="teams choose us" rows={fintechRows} />
+          </ContentWrapper>
+          <SectionDivider />
+          <ContentWrapper>
+            <Banner
+              title="Your AI initiative needs a strategy. Make sure it's the right one."
+              description="A stalled pilot is expensive. A clear roadmap is not."
+              additionalDescription="Start with a focused AI readiness assessment. We'll help you prioritise the right use cases, close readiness gaps, and plan how every AI feature will be proven before it ships."
+              ctaLabel="Talk To An Expert"
+              ctaHref="/Contact-us"
+              decorativeImage="/Images/Footer/HomePage.png"
+              sideCard={{
+                title: 'Focused assessment',
+                items: ['Use case prioritization', 'Readiness & risk check', 'Governance & roadmap'],
+              }}
+            />
           </ContentWrapper>
 
         </div>

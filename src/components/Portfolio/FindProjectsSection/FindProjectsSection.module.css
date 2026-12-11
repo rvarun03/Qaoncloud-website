@@ -1,5 +1,7 @@
 .section {
   position: relative;
+  margin-top: var(--section-header-margin);
+  padding-bottom: var(--padding-bottom);
 }
 
 .groups {
@@ -17,7 +19,7 @@
 
 .groupHeading {
   margin: 0;
-  font-family: var(--font-primary);
+  font-family: var(--font-Inter);
   font-size: var(--text-h3);
   font-weight: var(--weight-semibold);
   line-height: var(--line-tight);

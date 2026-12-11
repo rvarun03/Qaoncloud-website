@@ -14,7 +14,8 @@ import IndustryPageHeader from '@/components/Industries/FinTech/Header/IndustryP
 import SectionDivider from '@/components/Common/SectionDivider/SectionDivider';
 import ComparisonTable, { ComparisonRow } from '@/components/Industries/ComparisonTable/Comparisontable';
 import { ContentWrapper } from '@/components/Common/ContentWrapper/ContentWrapper';
-
+import { Banner } from '@/components/Common/Banner/Banner';
+import ClientSlider from '@/components/Common/Slider/Slider'
 
 const agentTestingCoverageCards: NumberedInfoCardProps[] = [
   {
@@ -218,6 +219,8 @@ export default function AgenticAiTestingPage() {
               secondaryButtonText="See How We Work"
               secondaryButtonHref="/How-we-work"
             />
+            <ClientSlider heading="Trusted by 60+ global teams" />
+            <SectionDivider />
           <AgenticAiTestingSection
             ariaLabel="AI Integration testing challenges"
             title="Your AI feature worked in the sandbox. What happens when you "
@@ -241,12 +244,6 @@ export default function AgenticAiTestingPage() {
           />
           <SectionDivider />
 
-          <AgenticAiEvidenceSection
-            ariaLabel="Evidence you can act on"
-            title="What You get"
-            cards={agenticAiEvidenceCards}
-          />
-          <SectionDivider />
           <NumberedCardsSection
             heading="How we run your "
             highlightedHeading="AI integration testing engagement"
@@ -260,6 +257,12 @@ export default function AgenticAiTestingPage() {
           />
           <SectionDivider />
 
+          <AgenticAiEvidenceSection
+            ariaLabel="Evidence you can act on"
+            title="What You get"
+            cards={agenticAiEvidenceCards}
+          />
+          <SectionDivider />
           <AgenticAiEvaluationSection
             ariaLabel="AI integration testing evaluation criteria"
             title="How do you know your AI integrations are"
@@ -331,8 +334,24 @@ export default function AgenticAiTestingPage() {
             }}
           />
 
+          <SectionDivider />
           <ContentWrapper>
             <ComparisonTable title="Here’s why " highlight="teams choose us" rows={fintechRows} />
+          </ContentWrapper>
+          <SectionDivider />
+          <ContentWrapper>
+            <Banner
+              title="Your AI connects to real systems. Make sure the connections hold."
+              description="A broken integration can stall a feature or corrupt live data. A tested integration keeps it running."
+              additionalDescription="Start with a focused AI integration testing scope covering your core data flows, workflows, and external dependencies. We'll find connection issues, data mismatches, and failure gaps before they hit production."
+              ctaLabel="Talk To An Expert"
+              ctaHref="/Contact-us"
+              decorativeImage="/Images/Footer/HomePage.png"
+              sideCard={{
+                title: 'Focused scope',
+                items: ['API & service contracts', 'Data & retrieval pipelines', 'End-to-end workflows'],
+              }}
+            />
           </ContentWrapper>
         </div>
       </div>

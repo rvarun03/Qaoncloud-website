@@ -1,12 +1,24 @@
 import React from "react"
 import styles from "./Banner.module.css"
 import Button from "../Button/Button"
+import cardStyles from "../GradientCard/GradientCard.module.css"
+
+export interface BannerSideCard {
+  /** Small uppercase heading, e.g. "Focused pilot" */
+  title: string
+  /** Item labels; numbered 01, 02, 03… automatically */
+  items: string[]
+}
 
 export interface BannerProps {
   title: string
   highlight?: string
   description: string
   subDescription?: string
+  /** Optional second paragraph under the description */
+  additionalDescription?: string
+  /** Optional numbered card on the right side of the banner */
+  sideCard?: BannerSideCard
   ctaLabel?: string
   ctaHref?: string
   decorativeImage?: string
@@ -26,6 +38,8 @@ export const Banner: React.FC<BannerProps> = ({
   highlight,
   description,
   subDescription,
+  additionalDescription,
+  sideCard,
   ctaLabel,
   ctaHref = "/Contact-us",
   decorativeImage,
@@ -39,7 +53,11 @@ export const Banner: React.FC<BannerProps> = ({
   hidectaLabel = false,
 }) => {
   return (
-    <section className={styles.container}>
+    <section
+      className={
+        sideCard ? `${styles.container} ${styles.withSideCard}` : styles.container
+      }
+    >
       {/* Left: text content */}
       <div className={styles.inner}>
         <h2 className={styles.title}>
@@ -52,6 +70,11 @@ export const Banner: React.FC<BannerProps> = ({
         )}
         {subDescription && (
           <p className={styles.description}>{subDescription}</p>
+        )}
+        {additionalDescription && (
+          <p className={`${styles.description} ${styles.additionalDescription}`}>
+            {additionalDescription}
+          </p>
         )}
 
         {!hidectaLabel && ctaLabel && (
@@ -86,6 +109,25 @@ export const Banner: React.FC<BannerProps> = ({
           </p>
         )}
       </div>
+
+      {/* Right: optional numbered side card */}
+      {sideCard && (
+        <div className={styles.sideCardWrapper}>
+          <div className={`${cardStyles.surface} ${styles.sideCard}`}>
+            <p className={styles.sideCardTitle}>{sideCard.title}</p>
+            <ol className={styles.sideCardList}>
+              {sideCard.items.map((item, i) => (
+                <li key={item} className={styles.sideCardItem}>
+                  <span className={styles.sideCardNumber}>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className={styles.sideCardText}>{item}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      )}
 
       {/* Right: decorative image — positioned via Figma specs */}
       {decorativeImage && (

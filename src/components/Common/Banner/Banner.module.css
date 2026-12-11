@@ -337,3 +337,103 @@ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
     display: none;
   }
 }
+/* =====================================================
+   OPTIONAL: additionalDescription + sideCard
+   Every rule below only applies when those props are passed,
+   so banners without them look exactly as before.
+   ===================================================== */
+
+/* Second paragraph (para) */
+.additionalDescription {
+  margin-top: 1rem; /* same gap as the title's bottom margin */
+  font-family: var(--font-Inter);
+  font-size: var(--text-body);
+  line-height: var(--line-para);
+}
+
+/* Long titles must wrap next to the side card */
+.withSideCard .title {
+  width: auto;
+}
+
+/* Right column that holds the card; sits above the decorative image */
+.sideCardWrapper {
+  position: relative;
+  z-index: 2;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  padding: 3rem 3.5rem 3rem 0; /* mirrors .inner padding */
+}
+
+/* Gradient + noise come from GradientCard (.surface) */
+.sideCard {
+  box-sizing: border-box;
+  width: 260px; /* estimated */
+  padding: 28px; /* same as CaseStudyCard */
+}
+
+/* Content above the card's noise layer */
+.sideCardTitle,
+.sideCardList {
+  position: relative;
+  z-index: 1;
+}
+
+.sideCardTitle {
+  margin: 0;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h5);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-normal);
+  text-transform: uppercase;
+  color: var(--color-white);
+}
+
+.sideCardList {
+  list-style: none;
+  margin: 24px 0 0; /* estimated */
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px; /* estimated */
+}
+
+.sideCardItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.sideCardNumber {
+  font-family: var(--font-Inter);
+  font-size: var(--text-h5);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-normal);
+  color: #FF8641;
+}
+
+.sideCardText {
+  font-family: var(--font-Inter);
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-para);
+  color: var(--color-white);
+}
+
+/* Mobile: card moves below the text and button, full width */
+@media (max-width: 768px) {
+  .withSideCard {
+    flex-direction: column;
+  }
+  .withSideCard .inner {
+    max-width: 100%;
+    padding: 2rem 1.5rem; /* same as the existing mobile .inner padding (also at 768px) */
+  }
+  .sideCardWrapper {
+    margin-left: 0;
+    padding: 0 1.5rem 2rem; /* matches mobile .inner side padding */
+  }
+  .sideCard {
+    width: 100%;
+  }
+}

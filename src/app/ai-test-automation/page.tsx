@@ -14,6 +14,8 @@ import IndustryPageHeader from '@/components/Industries/FinTech/Header/IndustryP
 import SectionDivider from '@/components/Common/SectionDivider/SectionDivider';
 import ComparisonTable, { ComparisonRow } from '@/components/Industries/ComparisonTable/Comparisontable';
 import { ContentWrapper } from '@/components/Common/ContentWrapper/ContentWrapper';
+import { Banner } from '@/components/Common/Banner/Banner';
+import ClientSlider from '@/components/Common/Slider/Slider'
 
 const agentTestingCoverageCards: NumberedInfoCardProps[] = [
   {
@@ -217,6 +219,8 @@ export default function AgenticAiTestingPage() {
               secondaryButtonText="See How We Work"
               secondaryButtonHref="/How-we-work"
             />
+          <ClientSlider heading="Trusted by 60+ global teams" />
+          <SectionDivider />
           <AgenticAiTestingSection
             ariaLabel="Test Automation using AI challenges"
             title="AI-generated tests are fast. "
@@ -239,12 +243,6 @@ export default function AgenticAiTestingPage() {
           />
           <SectionDivider />
 
-          <AgenticAiEvidenceSection
-            ariaLabel="Evidence you can act on"
-            title="What You get"
-            cards={agenticAiEvidenceCards}
-          />
-          <SectionDivider />
 
           <NumberedCardsSection
             heading="Test automation using AI does more than draft scripts. "
@@ -260,6 +258,12 @@ export default function AgenticAiTestingPage() {
           />
           <SectionDivider />
 
+          <AgenticAiEvidenceSection
+            ariaLabel="Evidence you can act on"
+            title="What You get"
+            cards={agenticAiEvidenceCards}
+          />
+          <SectionDivider />
           <AgenticAiEvaluationSection
             ariaLabel="Test automation using AI evaluation criteria"
             title="How do you know AI-generated tests"
@@ -353,8 +357,24 @@ export default function AgenticAiTestingPage() {
               disclaimer: 'These are illustrative numbers, not customer results or QAonCloud performance claims.',
             }}
           />
+          <SectionDivider />
           <ContentWrapper>
             <ComparisonTable title="Here’s why " highlight="teams choose us" rows={fintechRows} />
+          </ContentWrapper>
+          <SectionDivider />
+          <ContentWrapper>
+            <Banner
+              title="AI can write tests in minutes. Make sure they're worth keeping"
+              description="A green suite that proves nothing is worse than no suite."
+              additionalDescription="Start with a focused pilot on one critical flow. We'll generate, review, and deliver a working suite, so you can judge the quality before you scale."
+              ctaLabel="Talk To An Expert"
+              ctaHref="/Contact-us"
+              decorativeImage="/Images/Footer/HomePage.png"
+              sideCard={{
+                title: 'Focused pilot',
+                items: ['AI test generation', 'Engineer review & staging', 'Script maintenance & CI/CD'],
+              }}
+            />
           </ContentWrapper>
         </div>
       </div>

@@ -41,7 +41,7 @@
 
  /* ===== LETTER SPACING ===== */
 
- --header-letter-spacing: -1px;
+ --header-letter-spacing: 0px;
 
   /* ===== Max-width ===== */
   --width-lg:1440px;
