@@ -16,6 +16,7 @@ import ComparisonTable, { ComparisonRow } from '@/components/Industries/Comparis
 import { ContentWrapper } from '@/components/Common/ContentWrapper/ContentWrapper';
 import { Banner } from '@/components/Common/Banner/Banner';
 import ClientSlider from '@/components/Common/Slider/Slider'
+import FAQs from '@/components/Industries/FAQS/FAQs'
 
 const agentTestingCoverageCards: NumberedInfoCardProps[] = [
   {
@@ -361,6 +362,24 @@ export default function AgenticAiTestingPage() {
             <ComparisonTable title="Here’s why " highlight="teams choose us" rows={fintechRows} />
           </ContentWrapper>
           <SectionDivider />
+          <FAQs
+            bordered={false}
+            title="FAQs"
+            highlight=""
+            faqs={[
+              { question: "What are AI strategy and consulting services?", answer: "AI strategy and consulting services help organisations identify where AI creates business value, assess readiness, evaluate technology options, and build a roadmap for adoption. You get a prioritised plan with quality, risk, and governance controls, not just a list of tools." },
+              { question: "What does an AI readiness assessment include?", answer: "It reviews business use cases, data, infrastructure, integrations, quality requirements, security, governance, and team capabilities. You receive findings, a readiness view, and recommended actions." },
+              { question: "What is AI use case prioritization?", answer: " It is a structured way to rank AI opportunities by business impact, feasibility, effort, and risk. It helps you decide which initiative to pilot first and which to defer, instead of funding the most exciting idea by default." },
+              { question: "What is AI governance, and why does it matter before a pilot?", answer: " AI governance defines who owns AI decisions, how risks are controlled, and what rules apply to data, privacy, and security. Setting it early avoids late-stage surprises that can block a launch." },
+              { question: 'What is an AI evaluation framework?', answer: "It is the set of quality benchmarks, evaluation methods, and release criteria that define when an AI feature is ready for production. It replaces opinion with measurable evidence." },
+              { question: 'Who are AI consulting services for?', answer: " They suit teams planning to add AI to a product, process, or QA practice, and organisations that already have AI pilots but lack evaluation criteria, governance, or a roadmap to scale." },
+              { question: 'Can you help us choose AI models, platforms, or architecture?', answer: "Yes. We evaluate models, platforms, tools, and integration options against your business and technical requirements. Because we don't sell AI products, our recommendations are not tied to a vendor."},
+              { question: 'Can you assess AI work that is already underway?', answer: "Yes. We can review existing pilots and prototypes for readiness gaps, risks, and missing evaluation criteria, then recommend what to fix before scaling." },
+              { question: 'Does QAonCloud help with AI implementation?', answer: "This service covers assessment, consulting, technical guidance, and roadmap development. QAonCloud advises and validates rather than builds AI systems. Once your roadmap is set, our AI Integration Testing and Agentic AI Testing services can validate what your team builds." },
+              { question: 'How long does it take, and how much does it cost?', answer: "A focused AI readiness assessment typically takes [add range, e.g. 2 to 4 weeks]. Pricing depends on the assessment scope, number of use cases, systems, and stakeholders. Contact our team and we'll define a scope that fits your requirements." }
+            ]}
+          />
+          <SectionDivider />
           <ContentWrapper>
             <Banner
               title="Your AI initiative needs a strategy. Make sure it's the right one."
@@ -375,7 +394,6 @@ export default function AgenticAiTestingPage() {
               }}
             />
           </ContentWrapper>
-
         </div>
       </div>
     </div>

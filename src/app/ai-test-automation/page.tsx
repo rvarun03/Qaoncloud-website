@@ -14,6 +14,7 @@ import IndustryPageHeader from '@/components/Industries/FinTech/Header/IndustryP
 import SectionDivider from '@/components/Common/SectionDivider/SectionDivider';
 import ComparisonTable, { ComparisonRow } from '@/components/Industries/ComparisonTable/Comparisontable';
 import { ContentWrapper } from '@/components/Common/ContentWrapper/ContentWrapper';
+import FAQs from '@/components/Industries/FAQS/FAQs'
 import { Banner } from '@/components/Common/Banner/Banner';
 import ClientSlider from '@/components/Common/Slider/Slider'
 
@@ -140,56 +141,56 @@ const functionalTestingSteps: ServiceStep[] = [
     id: 1,
     label: 'Step 1',
     position: 'left',
-    title: 'Understand your business and AI goals',
-    description: 'We learn your objectives, constraints, stakeholders, and any AI work already underway. We identify suitable AI opportunities and define what success looks like.',
+    title: 'Assess your application and current automation',
+    description: 'We review your product, existing tests, framework, CI/CD pipeline, and release process, and identify the flows where AI test automation services will pay off first.',
     icon: Binoculars,
   },
   {
     id: 2,
     label: 'Step 2',
     position: 'right',
-    title: 'Assess readiness across six areas',
-    description: 'We review data, infrastructure, integrations, existing tools, and organisational capabilities. Each area is rated, with findings and evidence.',
+    title: 'Set scope, standards, and review gates',
+    description: 'We define what AI may generate, how human-in-the-loop testing reviews drafts and self-healing test automation repairs, and what "approved" means for assertions, naming, and stability.',
     icon: FlowIcon,
   },
   {
     id: 3,
     label: 'Step 3',
     position: 'left',
-    title: 'Prioritise use cases and evaluate risk',
-    description: 'We rank use cases by value and feasibility, and identify AI-related risks. We define requirements for performance, accuracy, security, governance, and evaluation.',
+    title: 'Generate, review, and run in staging',
+    description: 'Through AI test generation and AI-assisted test automation, AI drafts test cases and scripts while engineers validate, refine, and dry-run them in a staging environment before merging.',
     icon: Paintbrush,
   },
   {
     id: 4,
     label: 'Step 4',
     position: 'right',
-    title: 'Build the strategy roadmap',
-    description: 'We create a phased roadmap with recommended initiatives, technical direction, priorities, dependencies, and success criteria.',
+    title: 'Integrate, maintain, and report',
+    description: 'Approved scripts go into your repository and CI/CD pipeline for regression test automation, supported by ongoing test script maintenance, flaky test analysis, and quality reporting.',
     icon: FileChartColumn,
   },
 ]
 
 const fintechRows: ComparisonRow[] = [
   {
-    alternative: "In-house QA team",
-    problem: "Takes months to hire. Still misses bugs because they're too close to the code. No AI layer to find the gaps.",
-    difference: "Productive in weeks. AI finds coverage gaps your team can't see. Measurable defect reduction from month one.",
+    alternative: "Manual scripting only",
+    problem: "Slow to write and costly to maintain, so coverage lags behind releases.",
+    difference: "AI test generation and test script maintenance speed up creation and upkeep while engineers control quality.",
   },
   {
-    alternative: "Offshore QA vendors",
-    problem: "Junior testers following scripts. They log what failed — they don't tell you what's at risk.",
-    difference: "Senior engineers backed by AI. We reduce your escaped defect rate and prove it in your metrics.",
+    alternative: "AI test tools alone",
+    problem: "Generate quickly, but output may go unreviewed and repairs can hide defects.",
+    difference: "Every test and self-healing test automation repair goes through human-in-the-loop testing and staging checks.",
   },
   {
-    alternative: "AI testing tools alone",
-    problem: "Great at generating test cases. Terrible at knowing which ones matter.",
-    difference: "AI handles test intelligence. Engineers handle judgment. You get both.",
+    alternative: "Developers prompting AI assistants",
+    problem: "Fast, but standards vary and no one independently checks what the tests verify.",
+    difference: "Independent QA engineers apply consistent standards, assertions, and review gates.",
   },
   {
-    alternative: "Your engineers doing QA",
-    problem: "Your most expensive people doing work that isn't their job. Features don't ship. Bugs still escape.",
-    difference: "Free your engineers to build. We deliver fewer production bugs and higher coverage — with people and AI built for it.",
+    alternative: "Fully autonomous AI testing",
+    problem: "Little human oversight and limited traceability when something goes wrong.",
+    difference: "Human-in-the-loop testing at every gate with full logs of approvals, changes, and defects.",
   },
 ];
 
@@ -252,8 +253,8 @@ export default function AgenticAiTestingPage() {
           <SectionDivider />
 
           <StepSection
-            title="How we design and execute "
-            highlight="functional tests"
+            title="How we run your test automation using "
+            highlight="AI engagement"
             steps={functionalTestingSteps}
           />
           <SectionDivider />
@@ -361,6 +362,21 @@ export default function AgenticAiTestingPage() {
           <ContentWrapper>
             <ComparisonTable title="Here’s why " highlight="teams choose us" rows={fintechRows} />
           </ContentWrapper>
+          <SectionDivider />
+          <FAQs
+            bordered={false}
+            title="FAQs"
+            highlight=""
+            faqs={[
+              { question: "What is test automation using AI?", answer: "Test automation using AI uses AI to help generate test cases, write automation scripts, and support test script maintenance as the application changes. With human-in-the-loop testing before merging, you get faster regression test automation without giving up control of quality." },
+              { question: "Does AI replace QA automation engineers?", answer: "No. AI speeds up repetitive work such as AI test generation and proposing script repairs. Engineers still decide what to test, verify that assertions prove the right behavior, and approve every change." },
+              { question: "How does self-healing work, and can it hide bugs?", answer: "Self-healing test automation adjusts scripts when elements such as locators change. It can hide bugs if a real defect is mistaken for a UI change. We review each proposed repair, separate the two, and log every approved change." },
+              { question: "How does AI-assisted test automation handle flaky tests and regression selection?", answer: "AI helps identify flaky test patterns and suggest regression test selection based on changes. Engineers verify root causes and confirm that regression test automation covers high-risk areas." },
+              { question: 'Which tools and frameworks do you work with?', answer: "Our AI test automation services work with the framework you already use, such as Playwright, Selenium, or Cypress [confirm], and integrate with your CI/CD pipeline. Scripts are delivered to your repository so your team can run and extend them." },
+              { question: 'How long does it take, and how much does it cost?', answer: "It depends on application size, the number of flows, existing automation, and how much ongoing test script maintenance you need. We usually start with a pilot on one critical flow or module [confirm]. Contact our team and we'll define a scope that fits." },
+
+            ]}
+          />
           <SectionDivider />
           <ContentWrapper>
             <Banner

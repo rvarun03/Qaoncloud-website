@@ -15,11 +15,13 @@ interface FAQsProps {
   title: string;
   highlight?: string;
   faqs: FAQItem[];
+  /** Set false when the page places <SectionDivider /> around the FAQs */
+  bordered?: boolean;
 }
 
 /* ---------------- COMPONENT ---------------- */
 
-const FAQs = ({ title, highlight, faqs }: FAQsProps) => {
+const FAQs = ({ title, highlight, faqs, bordered = true }: FAQsProps) => {
   const [activeIndexes, setActiveIndexes] = useState<Set<number>>(new Set()); //  all FAQs as closed view
 
   //  all FAQs as open (expanded)  view
@@ -40,7 +42,9 @@ const FAQs = ({ title, highlight, faqs }: FAQsProps) => {
   };
 
   return (
-    <section className={styles.faqsSection}>
+    <section
+      className={`${styles.faqsSection} ${bordered ? "" : styles.noBorders}`}
+    >
       {/* Glow blob behind the header */}
       <div className={styles.glowBlob} aria-hidden="true" />
       <div className={styles.container}>
