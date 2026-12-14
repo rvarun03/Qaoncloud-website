@@ -48,7 +48,6 @@ type ClientLogo = {
   id: number;
   src: StaticImageData;
   alt: string;
-  lightOnDark?: boolean;
 };
 
 // const clientLogos: ClientLogo[] = [
@@ -80,19 +79,19 @@ type ClientLogo = {
 
 const clientLogos: ClientLogo[] = [
   { id: 1, src: Indihood, alt: "Indihood" },
-  { id: 2, src: notebene, alt: "Notebene",  lightOnDark: true},
-  { id: 3, src: avanti, alt: "Avanti" ,lightOnDark: true},
-  { id: 4, src: aol, alt: "AOL",  lightOnDark: true},
+  { id: 2, src: notebene, alt: "Notebene" },
+  { id: 3, src: avanti, alt: "Avanti" },
+  { id: 4, src: aol, alt: "AOL" },
   { id: 5, src: tokopedia, alt: "Tokopedia" },
-  { id: 6, src: doxa, alt: "Doxa", lightOnDark: true },
+  { id: 6, src: doxa, alt: "Doxa" },
   { id: 7, src: akyrian, alt: "Akyrian" },
   { id: 8, src: foraTravel, alt: "FORA Travel" },
   { id: 9, src: OpusClip, alt: "OpusClip" },
   { id: 10, src: thangamayil, alt: "Thangamayil" },
-  { id: 11, src: thrive, alt: "Thrive", lightOnDark: true },
-  { id: 12, src: LCA, alt: "One Click LCA", lightOnDark: true },
+  { id: 11, src: thrive, alt: "Thrive" },
+  { id: 12, src: LCA, alt: "One Click LCA" },
   { id: 13, src: ROC, alt: "Roc360" },
-  { id: 14, src: ATT, alt: "AT&T", lightOnDark: true},
+  { id: 14, src: ATT, alt: "AT&T" },
   { id: 15, src: LevelBlue, alt: "LevelBlue" },
   { id: 16, src: CERAI, alt: "CeRAI" },
   { id: 17, src: Vodafone, alt: "Vodafone Idea (Vi)" },
@@ -123,7 +122,7 @@ export default function ClientSlider({ heading }: ClientSliderProps) {
                       alt={logo.alt}
                       width={180}
                       height={70}
-                      className={`${classes.logo} ${logo.lightOnDark ? classes.lightOnDark : ""}`}
+                      className={classes.logo}
                     />
                   </div>
                 ))}

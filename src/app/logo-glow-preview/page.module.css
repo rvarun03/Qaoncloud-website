@@ -1,0 +1,111 @@
+.page {
+  padding-top: var(--section-header-margin);
+  padding-bottom: var(--padding-bottom);
+}
+
+.label {
+  max-width: var(--width-lg);
+  margin: var(--section-header-margin) auto 0;
+  padding: 0 2rem;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-tight);
+  letter-spacing: var(--header-letter-spacing);
+  color: var(--color-white);
+}
+
+/*
+  Preview-only overrides — the shared ClientSlider is untouched.
+  `section > div` = the slider's card (.container), `::before` = its glow.
+*/
+
+/* Option 2: black card, blue band only behind the logo row (full width) */
+.band section > div {
+  background: #000000;
+}
+.band section > div::before {
+  top: auto;
+  bottom: 0;
+  left: 0;
+  transform: none;
+  width: 100%;
+  height: 55%;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(14, 165, 233, 0.45) 35%,
+    rgba(14, 165, 233, 0.45) 70%,
+    transparent 100%
+  );
+  filter: blur(30px);
+}
+
+/* Option 3: black card, glow rising from the bottom edge (full width) */
+.rising section > div {
+  background: #000000;
+}
+.rising section > div::before {
+  top: auto;
+  bottom: -20%;
+  left: 0;
+  transform: none;
+  width: 100%;
+  height: 90%;
+  background: linear-gradient(
+    to top,
+    rgba(14, 165, 233, 0.7) 0%,
+    rgba(14, 165, 233, 0.35) 45%,
+    transparent 100%
+  );
+  filter: blur(40px);
+}
+
+/* Option 4: no card — page black, blue band floats behind the logos */
+.noCard section > div {
+  background: transparent;
+  overflow: visible;
+}
+.noCard section > div::before {
+  top: auto;
+  bottom: 10px;
+  left: 0;
+  transform: none;
+  width: 100%;
+  height: 160px;
+  background: radial-gradient(
+    ellipse 60% 50% at center,
+    rgba(14, 165, 233, 0.55) 0%,
+    rgba(14, 165, 233, 0.3) 60%,
+    transparent 100%
+  );
+  filter: blur(40px);
+}
+
+/* Option 5: Option 1's glow shape, deeper blue like Option 2 (black card, softer glow) */
+.deepBlack section > div {
+  background: #000000;
+}
+.deepBlack section > div::before {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(14, 165, 233, 0.45) 0%,
+    rgba(14, 165, 233, 0.32) 35%,
+    rgba(14, 165, 233, 0.12) 60%,
+    transparent 75%
+  );
+}
+
+/* Option 6: Option 1's glow shape, deeper blue on a dark navy card */
+.deepNavy section > div {
+  background: #0b1a24;
+}
+.deepNavy section > div::before {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(14, 165, 233, 0.4) 0%,
+    rgba(14, 165, 233, 0.28) 35%,
+    rgba(14, 165, 233, 0.1) 60%,
+    transparent 75%
+  );
+}
