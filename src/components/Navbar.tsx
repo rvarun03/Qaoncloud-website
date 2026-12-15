@@ -16,6 +16,7 @@ const serviceGroups = [
       { href: '/integration-testing-services', label: 'Integration Testing' },
       { href: '/cross-browser-testing-services', label: 'Cross-Browser Testing' },
       { href: '/cross-platform-testing-services', label: 'Cross-Platform Testing' },
+      { href: '/performance-testing', label: 'Performance Testing' },
     ],
   },
   {
@@ -213,6 +214,12 @@ const Navbar = () => {
               </div>
               <Link href="/How-we-work" className={styles.navLink} onClick={closeMenu}>
                HOW WE WORK
+              </Link>
+              <Link href="/Clients" className={styles.navLink} onClick={closeMenu}>
+                CLIENTS
+              </Link>
+              <Link href="/blog-landing-page" className={styles.navLink} onClick={closeMenu}>
+                BLOG
               </Link>
               {/* <Link href="/About-us" className={styles.navLink} onClick={() => setIsOpen(false)}>
                 ABOUT

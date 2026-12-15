@@ -250,7 +250,7 @@ export default function AgenticAiTestingPage() {
               description="Explore practical insights from QAonCloud on software testing, test automation, AI testing, performance engineering, and quality assurance. Discover guides, technical articles, and industry perspectives to help your team build and deliver reliable software."
               imageSrc="/Images/IntegrationTesting/Integration-Testing.png"
               imageAlt="AI agent workflow visualisation"
-              buttonText="Ex"
+              buttonText="Talk to an Expert"
               secondaryButtonText="See How We Work"
               secondaryButtonHref="/How-we-work"
             />
