@@ -1,0 +1,96 @@
+.section {
+  position: relative;
+  margin-top: var(--section-header-margin);
+  padding-bottom: var(--padding-bottom);
+  isolation: isolate;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== 4 × 2 grid of category tiles ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr; /* every tile the same height */
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  min-width: 0;
+}
+
+/* Tile: same background, border and grain as the "How we design" cards */
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 20px 24px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-accent-blue);
+}
+
+.tile:focus-visible {
+  outline: 2px solid var(--color-accent-blue);
+  outline-offset: 3px;
+}
+
+.name {
+  min-width: 0;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h5);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-normal);
+  color: var(--color-white);
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--color-white);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.tile:hover .icon,
+.tile:focus-visible .icon {
+  color: var(--color-accent-blue);
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 1199px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .icon {
+    transition: none;
+  }
+
+  .tile:hover,
+  .tile:hover .icon,
+  .tile:focus-visible .icon {
+    transform: none;
+  }
+}

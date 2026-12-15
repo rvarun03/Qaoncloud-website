@@ -1,0 +1,71 @@
+/* Styles shared by the blog sections. Use via `composes`. */
+
+/* ===== Category pill (same look as the hero / testimonial pills) ===== */
+.pill {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--color-pill-bg);
+  border: 1px solid var(--color-accent-blue);
+  font-family: var(--font-Inter);
+  font-size: var(--text-h5);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-normal);
+  color: var(--color-white);
+  white-space: nowrap;
+}
+
+/* ===== Grain overlay, same as the hero and the "How we design" cards ===== */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 4 -2.4'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  opacity: 0.15;
+  mix-blend-mode: screen;
+}
+
+/* Keep content above the grain */
+.grain > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== Blue surface: same background as the page hero (IndustryPageHeader) =====
+   Used by the featured card and the card top strips. */
+.blueSurface {
+  composes: grain;
+  box-sizing: border-box;
+  background: var(--color-hero-blue-grad);
+}
+
+/* ===== Dark grain card: same as the "How we design" step cards (StepsSection) ===== */
+.stepsCard {
+  composes: grain;
+  box-sizing: border-box;
+  background: var(--color-steps-card-grad);
+  border: 1px solid var(--color-steps-card-border);
+}
+
+/* ===== Meta line: "Jun 11, 2026 · 7 min read" ===== */
+.meta {
+  margin: 0;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h5);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-normal);
+  /* !important: globals.css forces every <p> to white with !important */
+  color: var(--color-meta) !important;
+}

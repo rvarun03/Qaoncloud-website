@@ -1,0 +1,58 @@
+.section {
+  position: relative;
+  margin-top: var(--section-header-margin);
+  padding-bottom: var(--padding-bottom);
+}
+
+/* Same dark grain background as the category tiles ("How we design" cards) */
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  width: 100%;
+  padding: 40px; /* same as the Featured Insights card */
+  border-radius: 16px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  max-width: 760px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
+  line-height: var(--line-tight);
+  letter-spacing: var(--header-letter-spacing);
+  color: var(--color-white);
+}
+
+.description {
+  margin: 0;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h5);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-normal);
+  /* !important: globals.css forces every <p> to white with !important */
+  color: var(--color-muted) !important;
+}
+
+.action {
+  flex-shrink: 0;
+  display: flex;
+}
+
+@media (max-width: 767px) {
+  .card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 24px;
+  }
+}

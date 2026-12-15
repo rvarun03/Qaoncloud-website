@@ -21,6 +21,9 @@ export interface BannerProps {
   sideCard?: BannerSideCard
   ctaLabel?: string
   ctaHref?: string
+  /** Optional dark button next to the main CTA */
+  secondaryCtaLabel?: string
+  secondaryCtaHref?: string
   decorativeImage?: string
   decorativeImageAlt?: string
   // All link props are optional
@@ -42,6 +45,8 @@ export const Banner: React.FC<BannerProps> = ({
   sideCard,
   ctaLabel,
   ctaHref = "/Contact-us",
+  secondaryCtaLabel,
+  secondaryCtaHref = "/Contact-us",
   decorativeImage,
   decorativeImageAlt = "",
   linkDescription,
@@ -86,6 +91,11 @@ export const Banner: React.FC<BannerProps> = ({
             >
               {ctaLabel}
             </Button>
+            {secondaryCtaLabel && (
+              <Button href={secondaryCtaHref} variant="secondary" size="content">
+                {secondaryCtaLabel}
+              </Button>
+            )}
           </div>
         )}
 

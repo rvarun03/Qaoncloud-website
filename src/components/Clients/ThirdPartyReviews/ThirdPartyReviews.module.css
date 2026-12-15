@@ -1,0 +1,127 @@
+.section {
+  position: relative;
+  margin-top: var(--section-header-margin);
+  padding-bottom: var(--padding-bottom);
+  isolation: isolate;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== Reviews band (blue surface shared with the video thumbnails) ===== */
+.band {
+  composes: blueSurface from '../shared/ClientsShared.module.css';
+  display: flex;
+  gap: 40px;
+  padding: 40px 48px;
+  border-radius: 16px;
+}
+
+.column,
+.divider {
+  position: relative;
+  z-index: 1; /* above the grain overlay */
+}
+
+.column {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.divider {
+  flex: 0 0 1px;
+  align-self: stretch;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ===== Text ===== */
+.platform {
+  margin: 0;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
+  line-height: var(--line-tight);
+  letter-spacing: -1px;
+  color: var(--color-white);
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-semibold);
+  line-height: var(--line-tight);
+  color: #ff8641;
+}
+
+.stars {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+
+.starsBase {
+  color: rgba(255, 134, 65, 0.3);
+}
+
+.starsFill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  color: #ff8641;
+}
+
+.count,
+.link {
+  font-family: var(--font-Inter);
+  font-size: 16px;
+  font-weight: var(--weight-medium);
+  line-height: var(--line-normal);
+}
+
+.count {
+  color: var(--color-white);
+}
+
+.link {
+  letter-spacing: -1px;
+  color: #3093e8;
+  text-decoration: none;
+}
+
+a.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a.link:focus-visible {
+  outline: 2px solid #3093e8;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* ===== <1024px: stack columns, horizontal dividers ===== */
+@media (max-width: 1023px) {
+  .band {
+    flex-direction: column;
+    gap: 24px;
+    padding: 32px 24px;
+  }
+
+  .divider {
+    flex-basis: auto;
+    height: 1px;
+    width: 100%;
+  }
+}

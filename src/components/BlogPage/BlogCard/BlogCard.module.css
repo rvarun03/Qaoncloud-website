@@ -1,0 +1,125 @@
+/* ===== Compact dark card ===== */
+.card {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--color-pill-border) 55%, transparent);
+  background: var(--color-card-bg);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-2px);
+  border-color: var(--color-accent-blue);
+}
+
+/* ===== Blue top strip with the category ===== */
+.strip {
+  composes: blueSurface from '../shared/BlogShared.module.css';
+  padding: 8px 24px;
+  background: var(--color-strip-blue-grad);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-pill-border) 55%, transparent);
+}
+
+.category {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h5);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-normal);
+  color: var(--color-accent-blue);
+}
+
+/* ===== Body ===== */
+.body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-semibold);
+  line-height: var(--line-tight);
+  letter-spacing: var(--header-letter-spacing);
+  color: var(--color-white);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.titleLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.titleLink:hover {
+  color: var(--color-accent-blue);
+}
+
+.titleLink:focus-visible,
+.readMore:focus-visible {
+  outline: 2px solid var(--color-accent-blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.description {
+  margin: 0;
+  max-width: none;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h5);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-normal);
+  /* !important: globals.css forces every <p> to white with !important */
+  color: var(--color-muted) !important;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+/* Pinned to the bottom so every card in a row lines up */
+.readMore {
+  align-self: flex-start;
+  margin-top: auto;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h5);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-normal);
+  color: var(--color-accent-blue);
+  text-decoration: none;
+}
+
+.readMore:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover,
+  .card:focus-within {
+    transform: none;
+  }
+}

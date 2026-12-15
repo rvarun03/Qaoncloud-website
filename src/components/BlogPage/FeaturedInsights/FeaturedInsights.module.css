@@ -1,0 +1,56 @@
+.section {
+  position: relative;
+  margin-top: var(--section-header-margin);
+  padding-bottom: var(--padding-bottom);
+  isolation: isolate;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== Blue card, text only ===== */
+.card {
+  composes: blueSurface from '../shared/BlogShared.module.css';
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 40px;
+  border: 1px solid var(--color-pill-border);
+  border-radius: 16px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
+  line-height: var(--line-tight);
+  letter-spacing: var(--header-letter-spacing);
+  color: var(--color-white);
+}
+
+.summary {
+  margin: 0;
+  max-width: 760px;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h5);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-normal);
+  /* !important: globals.css forces every <p> to white with !important */
+  color: var(--color-muted) !important;
+}
+
+.action {
+  display: flex;
+  margin-top: 8px;
+}
+
+@media (max-width: 767px) {
+  .card {
+    padding: 24px;
+  }
+}

@@ -8,6 +8,22 @@
   --color-gray: #586362;
   --color-muted:#B4B4B4;
   --color-blue-linear-grad:linear-gradient(260.94deg, #002A8D -37.26%, #090C0E 100%);
-  
+
+  /* ===== BLUE VISUAL SYSTEM (service, testimonials and blog pages) ===== */
+  --color-accent-blue: #3093E8;      /* links, highlights, active states */
+  --color-meta: #848484;             /* dates, read time, small meta text */
+  --color-surface: #0F0F0F;          /* base under the blue gradient */
+  --color-card-border: #00AEFF;      /* dark card border */
+  --color-border-dark: #3A3A3A;      /* chips, inputs, dividers */
+  --color-pill-bg: #11202D;
+  --color-pill-border: #27496C;
+  --color-pill-glow: rgba(48, 147, 232, 0.3);
+  --color-hero-blue-grad: linear-gradient(253.33deg, #002A8D -29.66%, #090C0E 81.95%); /* page hero background */
+  --color-strip-blue-grad: linear-gradient(90deg, #002A8D -60%, #090C0E 110%); /* blog card top strip: bright left, fades right */
+  --color-card-bg: #090C0E;
+  --color-steps-card-grad: linear-gradient(236deg, #2D2D2D -2%, #090C0E 100%); /* "How we design" step cards */
+  --color-steps-card-border: #2D3F55;
+  --color-dark-card-grad: linear-gradient(258.71deg, #2D2D2D 37.259%, #090C0E 100%);
+
 }
 

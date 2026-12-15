@@ -8,6 +8,8 @@ interface SectionHeaderProps {
   description?: ReactNode;
   subDescription?: string; // 👈 new optional para
   marginBottom?: number;
+  /** Optional id for the heading, e.g. for a section's aria-labelledby */
+  id?: string;
 }
 
 export default function SectionHeader({
@@ -17,6 +19,7 @@ export default function SectionHeader({
   description,
   subDescription,
   marginBottom,
+  id,
 }: SectionHeaderProps) {
   const marginStyle = marginBottom ? { marginBottom: `${marginBottom}rem` } : undefined;
 
@@ -28,7 +31,7 @@ export default function SectionHeader({
     //     margin: center ? "0 auto" : "0",
     //   }}
     >
-      <h2 className={classes.sectionTitle} style={marginStyle}>
+      <h2 id={id} className={classes.sectionTitle} style={marginStyle}>
         {title}{" "}
         {highlight && <span className={classes.highlight}>{highlight}</span>}
         {trailingText && <> {trailingText}</>}

@@ -17,13 +17,11 @@ import SectionDivider from "@/components/Common/SectionDivider/SectionDivider";
 import { Code2, Sparkles, Zap } from "lucide-react";
 import QABanner from "@/components/Common/SmallBanner/Banner";
 
-
-
-
 const pageTitle = "Software Testing & Quality Assurance Services | QAonCloud";
 const pageDescription =
   "QAonCloud provides AI-accelerated QA software testing services including automation, functional, performance, and security testing to deliver reliable releases faster.";
 const socialTitle = pageTitle.endsWith(" | QAonCloud") ? pageTitle : `${pageTitle} | QAonCloud`;
+
 
 export const metadata = {
   title: pageTitle,
@@ -114,9 +112,6 @@ export default function Home() {
             <PartnershipSection />
           </ContentWrapper>
           <SectionDivider />
-
-
-
 
           <ContentWrapper>
             <Banner
