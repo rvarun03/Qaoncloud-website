@@ -323,7 +323,9 @@ export default function page() {
               caseStudies={functionalTestingCaseStudies}
             />
           </ContentWrapper> */}
+          <SectionDivider />
           <FAQs
+            bordered={false}
             title="FAQs"
             highlight=""
             faqs={[
@@ -337,6 +339,7 @@ export default function page() {
               
             ]}
           />
+          <SectionDivider />
           <ContentWrapper>
             <Banner
               title="Bugs caught before users catch them"

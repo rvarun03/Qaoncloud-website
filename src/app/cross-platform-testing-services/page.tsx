@@ -323,7 +323,9 @@ export default function page() {
               caseStudies={crossplatformTestingCaseStudies}
             />
           </ContentWrapper>
+          <SectionDivider />
           <FAQs
+            bordered={false}
             title="FAQs"
             highlight=""
             faqs={[
@@ -336,6 +338,7 @@ export default function page() {
               { question: 'How does pricing work?', answer: "Based on scope and outcomes — number of platforms, device complexity, feature breadth, and release cadence. Not headcount. Book a discovery call and we'll give you a real number."},
             ]}
           />
+          <SectionDivider />
           <ContentWrapper>
             <Banner
               title="Bugs caught before users catch them"

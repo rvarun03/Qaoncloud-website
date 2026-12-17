@@ -320,7 +320,9 @@ export default function page() {
           </ContentWrapper>
           
           
+          <SectionDivider />
           <FAQs
+            bordered={false}
             title="FAQs"
             highlight=""
             faqs={[
@@ -331,6 +333,7 @@ export default function page() {
               { question: 'How quickly can you start? ', answer: "Most teams are up and running within 2–3 weeks. You'll see measurable improvement in your first month." },
             ]}
           />
+          <SectionDivider />
           <ContentWrapper>
             <Banner
               title="Bugs caught before users catch them"
