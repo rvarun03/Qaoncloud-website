@@ -20,25 +20,26 @@ import AiTestingEffectivenessSection, { type AiTestingCapability } from '@/compo
 import CaseStudiesSection from '@/components/FunctionalTesting/CaseStudiesSection/CaseStudiesSection'
 import { crossplatformTestingCaseStudies } from '@/data/crossplatformTestingCaseStudies'
 
-const pageTitle = " Cross Platform Testing Services | QAonCloud";
+const pageTitle = "Cross Platform Testing Services | QAonCloud";
 const pageDescription =
   "QAonCloud's AI-powered cross platform testing ensures your product works consistently across iOS, Android, web, and desktop. Real devices. Real outcomes. No platform-specific surprises.";
+const pageUrl = "/cross-platform-testing-services";
 const socialTitle = pageTitle.endsWith(" | QAonCloud") ? pageTitle : `${pageTitle} | QAonCloud`;
 
 export const metadata = {
   title: pageTitle,
   description: pageDescription,
   alternates: {
-    canonical: "/fintech-software-testing",
+    canonical: pageUrl,
     languages: {
-      en: "/fintech-software-testing",
-      "x-default": "/fintech-software-testing",
+      en: pageUrl,
+      "x-default": pageUrl,
     },
   },
   openGraph: {
     title: socialTitle,
     description: pageDescription,
-    url: "/fintech-software-testing",
+    url: pageUrl,
   },
   twitter: {
     title: socialTitle,

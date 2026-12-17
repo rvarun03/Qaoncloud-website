@@ -23,22 +23,23 @@ import { functionalTestingCaseStudies } from '@/data/integrationTestingCaseStudi
 const pageTitle = "Regression Testing Services | QAonCloud";
 const pageDescription =
   "QAonCloud's AI-powered regression testing catches the bugs your updates introduce. Smarter test selection, fewer escaped defects, no release-day surprises.";
+const pageUrl = "/regression-testing-services";
 const socialTitle = pageTitle.endsWith(" | QAonCloud") ? pageTitle : `${pageTitle} | QAonCloud`;
 
 export const metadata = {
   title: pageTitle,
   description: pageDescription,
   alternates: {
-    canonical: "/fintech-software-testing",
+    canonical: pageUrl,
     languages: {
-      en: "/fintech-software-testing",
-      "x-default": "/fintech-software-testing",
+      en: pageUrl,
+      "x-default": pageUrl,
     },
   },
   openGraph: {
     title: socialTitle,
     description: pageDescription,
-    url: "/fintech-software-testing",
+    url: pageUrl,
   },
   twitter: {
     title: socialTitle,
@@ -314,14 +315,14 @@ export default function page() {
            <ContentWrapper>
             <ComparisonTable title="Here’s why " highlight="teams choose us" rows={fintechRows} />
           </ContentWrapper>
-          <SectionDivider />
-          <ContentWrapper>
+          
+          {/* <ContentWrapper>
             <CaseStudiesSection
               heading="Real outcomes."
               highlightedHeading="Real teams."
               caseStudies={functionalTestingCaseStudies}
             />
-          </ContentWrapper>
+          </ContentWrapper> */}
           <FAQs
             title="FAQs"
             highlight=""
@@ -346,7 +347,7 @@ export default function page() {
               decorativeImage="/Images/Footer/HomePage.png"
             />
           </ContentWrapper>
-          <SectionDivider />
+          
           
         </div>
       </div>

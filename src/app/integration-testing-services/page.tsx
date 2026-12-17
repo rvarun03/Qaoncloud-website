@@ -23,22 +23,23 @@ import { functionalTestingCaseStudies } from '@/data/integrationTestingCaseStudi
 const pageTitle = "Integration & API Testing Services | QAonCloud";
 const pageDescription =
   "QAonCloud's AI-powered integration and API testing catches the failures that happen between systems. Smarter coverage across endpoints, data flows, and third-party dependencies.";
+const pageUrl = "/integration-testing-services";
 const socialTitle = pageTitle.endsWith(" | QAonCloud") ? pageTitle : `${pageTitle} | QAonCloud`;
 
 export const metadata = {
   title: pageTitle,
   description: pageDescription,
   alternates: {
-    canonical: "/fintech-software-testing",
+    canonical: pageUrl,
     languages: {
-      en: "/fintech-software-testing",
-      "x-default": "/fintech-software-testing",
+      en: pageUrl,
+      "x-default": pageUrl,
     },
   },
   openGraph: {
     title: socialTitle,
     description: pageDescription,
-    url: "/fintech-software-testing",
+    url: pageUrl,
   },
   twitter: {
     title: socialTitle,

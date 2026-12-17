@@ -22,10 +22,10 @@ const serviceGroups = [
   {
     title: 'AI Services',
     links: [
-      { href: '/agentic-ai-testing', label: 'Agentic AI Testing' },
-      { href: '/ai-strategy-testing', label: 'AI Strategy Testing' },
-      { href: '/ai-integration-testing', label: 'AI Integration Testing' },
-      { href: '/ai-test-automation', label: 'AI Test Automation' },
+      { href: '/agentic-ai-testing-services', label: 'Agentic AI Testing' },
+      { href: '/ai-strategy-and-consulting-testing-services', label: 'AI Strategy Testing' },
+      { href: '/ai-integration-testing-services', label: 'AI Integration Testing' },
+      { href: '/test-automation-testing-services', label: 'AI Test Automation' },
     ],
   },
 ];

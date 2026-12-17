@@ -23,22 +23,23 @@ import { crossbrowserTestingCaseStudies } from '@/data/crossbrowserTestingCaseSt
 const pageTitle = "Cross Browser Testing Services | QAonCloud";
 const pageDescription =
   "QAonCloud's AI-powered cross browser testing catches the visual and functional inconsistencies your users see but your team doesn't. Every browser. Every device. Every breakpoint.";
+const pageUrl = "/cross-browser-testing-services";
 const socialTitle = pageTitle.endsWith(" | QAonCloud") ? pageTitle : `${pageTitle} | QAonCloud`;
 
 export const metadata = {
   title: pageTitle,
   description: pageDescription,
   alternates: {
-    canonical: "/fintech-software-testing",
+    canonical: pageUrl,
     languages: {
-      en: "/fintech-software-testing",
-      "x-default": "/fintech-software-testing",
+      en: pageUrl,
+      "x-default": pageUrl,
     },
   },
   openGraph: {
     title: socialTitle,
     description: pageDescription,
-    url: "/fintech-software-testing",
+    url: pageUrl,
   },
   twitter: {
     title: socialTitle,

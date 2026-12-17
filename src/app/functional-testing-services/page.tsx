@@ -23,28 +23,30 @@ import { functionalTestingCaseStudies } from '@/data/integrationTestingCaseStudi
 const pageTitle = "Functional Testing Services | QAonCloud";
 const pageDescription =
   "QAonCloud's functional testing catches what manual QA misses. AI-powered test intelligence. Fewer escaped defects. Measurable outcomes.";
+const pageUrl = "/functional-testing-services";
 const socialTitle = pageTitle.endsWith(" | QAonCloud") ? pageTitle : `${pageTitle} | QAonCloud`;
 
 export const metadata = {
   title: pageTitle,
   description: pageDescription,
   alternates: {
-    canonical: "/fintech-software-testing",
+    canonical: pageUrl,
     languages: {
-      en: "/fintech-software-testing",
-      "x-default": "/fintech-software-testing",
+      en: pageUrl,
+      "x-default": pageUrl,
     },
   },
   openGraph: {
     title: socialTitle,
     description: pageDescription,
-    url: "/fintech-software-testing",
+    url: pageUrl,
   },
   twitter: {
     title: socialTitle,
     description: pageDescription,
   },
 };
+
 const finTechData = {
   title: "FinTech teams",
   highlight: "ship faster with QAonCloud",
