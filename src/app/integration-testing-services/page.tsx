@@ -315,14 +315,14 @@ export default function page() {
            <ContentWrapper>
             <ComparisonTable title="Here’s why " highlight="teams choose us" rows={fintechRows} />
           </ContentWrapper>
-          <SectionDivider />
+          {/* <SectionDivider />
           <ContentWrapper>
             <CaseStudiesSection
               heading="Real outcomes."
               highlightedHeading="Real teams."
               caseStudies={functionalTestingCaseStudies}
             />
-          </ContentWrapper>
+          </ContentWrapper> */}
           <FAQs
             title="FAQs"
             highlight=""
@@ -346,7 +346,7 @@ export default function page() {
               decorativeImage="/Images/Footer/HomePage.png"
             />
           </ContentWrapper>
-          <SectionDivider />
+          
           
         </div>
       </div>

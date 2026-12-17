@@ -166,7 +166,7 @@ export default function AgenticAiTestingPage() {
               description="An AI agent can answer a question correctly and still fail the task. It might call the wrong tool, skip a critical step, use incorrect data, or take an action it shouldn't."
               secondaryHeading="Traditional testing checks what AI says. Agentic AI testing checks what AI does."
               secondaryDescription="QAonCloud tests tool calling, multi-step agent workflows, decision-making, and safety controls to make sure your AI agents behave reliably, safely, and as intended — even when things don't go according to plan."
-              imageSrc="/Images/IntegrationTesting/Integration-Testing.png"
+              imageSrc="/Images/AI-Testing-Services/single-star-small.png"
               imageAlt="AI agent workflow visualisation"
               buttonText="Talk To An Expert"
               secondaryButtonText="See How We Work"
