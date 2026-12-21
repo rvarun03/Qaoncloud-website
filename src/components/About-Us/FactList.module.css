@@ -1,0 +1,52 @@
+.factList {
+  padding: var(--about-card-pad-lg);
+}
+
+.title {
+  margin: 0 0 var(--about-fact-title-gap);
+  font-family: var(--font-Inter);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-tight);
+  letter-spacing: var(--header-letter-spacing);
+  color: var(--color-white);
+}
+
+.list {
+  margin: 0;
+}
+
+.row {
+  padding: var(--about-fact-row-pad) 0;
+}
+
+.row + .row {
+  border-top: 1px solid var(--about-divider);
+}
+
+.label {
+  font-family: var(--font-Inter);
+  font-size: var(--text-h5);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-normal);
+  color: var(--color-muted);
+}
+
+.value {
+  margin: 0;
+  font-family: var(--font-Inter);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-normal);
+  color: var(--color-white);
+}
+
+.footnote {
+  margin: var(--about-fact-row-pad) 0 0;
+  max-width: none;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h5);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-normal);
+  color: var(--color-muted) !important;
+}

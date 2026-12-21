@@ -1,0 +1,61 @@
+/* About-only constants for "Our story" and "Our testing expertise".
+   Each color is copied exactly from its source; no shared file is changed. */
+.theme {
+  /* ── Colors ── */
+  --about-surface-black: #050505;            /* body background in src/app/globals.css: what shows behind AgenticAiTestingSection */
+  --about-card-bg: #0C1017;                  /* InfoCard.module.css .card (AgenticAiTestingSection cards) */
+  --about-card-border: #222A36;              /* InfoCard.module.css .card */
+  --about-card-radius: 10px;                 /* InfoCard.module.css .card */
+  --about-orange: #FFA726;                   /* AgenticAiTestingSection.module.css .problemStatement / InfoCard accent */
+  --about-divider: rgba(255, 255, 255, 0.1); /* About-us page sections' border-top (page.module.css) */
+  --about-glow: radial-gradient(             /* AgenticAiTestingSection.module.css .section::before */
+    ellipse at center,
+    rgba(14, 165, 233, 0.19) 0%,
+    rgba(14, 165, 233, 0.12) 35%,
+    rgba(14, 165, 233, 0.04) 60%,
+    transparent 75%
+  );
+  /* Header background = PageHeader.module.css .headerSection:
+     gradient is the existing token --color-blue-linear-grad (identical value),
+     the speckle layer below is copied from .headerSection::after. */
+  --about-header-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 4 -2.4'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  --about-header-noise-opacity: 15%;
+
+  /* ── Layout (design spec; typography.css has no matching variable) ── */
+  --about-content-max: 1266px;
+  --about-fact-col: 460px;
+  --about-story-col-gap: 40px;
+  --about-story-stack-gap: 28px;
+  --about-callout-pad-y: 28px;
+  --about-callout-pad-x: 32px;
+  --about-callout-gap: 18px;
+  --about-accent-bar-width: 4px;
+  --about-card-pad-lg: 32px;
+  --about-card-pad: 24px;
+  --about-card-stack-gap: 12px;
+  --about-fact-title-gap: 18px;
+  --about-fact-row-pad: 14px;
+  --about-grid-gap: 20px;
+  --about-chip-gap: 12px;
+}
+
+/* Dark card: the AgenticAiTestingSection (InfoCard) card style */
+.cardBlack {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  background: var(--about-card-bg);
+  border: 1px solid var(--about-card-border);
+  border-radius: var(--about-card-radius);
+}
+
+/* Black band that holds both sections, so the section margins show the same black */
+.band {
+  display: flow-root;
+  position: relative;
+  background: var(--about-surface-black);
+}
+
+.divider {
+  border-top: 1px solid var(--about-divider);
+}

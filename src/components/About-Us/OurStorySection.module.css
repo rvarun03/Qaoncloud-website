@@ -1,0 +1,76 @@
+.section {
+  position: relative;
+  margin-top: var(--section-header-margin);
+  padding-bottom: var(--padding-bottom);
+  background: var(--about-surface-black);
+}
+
+/* Heading glow, copied from AgenticAiTestingSection .section::before */
+.section::before {
+  content: "";
+  position: absolute;
+  top: -23%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1200px;
+  height: 500px;
+  background: var(--about-glow);
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(80px);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--about-content-max);
+  margin: 0 auto;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--about-fact-col);
+  align-items: start;
+  gap: var(--about-story-col-gap);
+}
+
+.storyColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--about-story-stack-gap);
+  min-width: 0;
+}
+
+.kicker {
+  margin: 0;
+  max-width: none;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h5);
+  font-weight: var(--weight-semibold);
+  line-height: var(--line-normal);
+  text-transform: uppercase;
+  color: var(--about-orange) !important;
+}
+
+.storyText {
+  margin: 0;
+  max-width: none;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-para);
+  color: var(--color-white) !important;
+}
+
+/* Tablet: stack, fact card full width under the story */
+@media (max-width: 1199px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .storyText {
+    font-size: var(--text-body-lg);
+  }
+}

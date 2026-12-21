@@ -6,6 +6,9 @@ import Image from 'next/image'
 import ContentSection from '@/components/About-Us/ContentSection'
 import SectionHeader from '@/components/Common/SectionHeader/SectionHeader'
 import PageHeader from '@/components/Common/PageHeader/PageHeader'
+import AboutDarkBand from '@/components/About-Us/AboutDarkBand'
+import OurStorySection from '@/components/About-Us/OurStorySection'
+import TestingExpertiseSection from '@/components/About-Us/TestingExpertiseSection'
 
 
 
@@ -81,6 +84,12 @@ export default function AboutPage() {
               title="We are QAonCloud"
               subtitle="The preferred AI-accelerated QA partner for teams looking to ship faster, without cutting corners."
             />
+
+      {/* OUR STORY + OUR TESTING EXPERTISE */}
+      <AboutDarkBand>
+        <OurStorySection />
+        <TestingExpertiseSection />
+      </AboutDarkBand>
       {/* <header className={classes.headerSection}>
         <div className={classes.logoWrapper}>
           <div className={classes.ellipse2017} />

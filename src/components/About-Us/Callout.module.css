@@ -1,0 +1,50 @@
+.callout {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: var(--about-callout-gap);
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--about-callout-pad-y) var(--about-callout-pad-x);
+  border-radius: var(--about-card-radius);
+  overflow: hidden;
+}
+
+/* Same as PageHeader .headerSection: gradient + speckle layer on top */
+.header {
+  background: var(--color-blue-linear-grad);
+}
+
+.header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--about-header-noise);
+  background-repeat: repeat;
+  opacity: var(--about-header-noise-opacity);
+  mix-blend-mode: screen;
+}
+
+.accent {
+  flex: 0 0 var(--about-accent-bar-width);
+  border-radius: var(--about-accent-bar-width);
+  background: var(--color-accent-blue);
+}
+
+.text {
+  margin: 0;
+  max-width: none;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-para);
+  color: var(--color-white) !important;
+}
+
+@media (max-width: 767px) {
+  .text {
+    font-size: var(--text-body-lg);
+  }
+}
