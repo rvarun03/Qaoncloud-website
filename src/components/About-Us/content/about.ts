@@ -11,33 +11,31 @@ export type Service = {
   description: string;
   /** Existing route only. Leave undefined until the page exists. */
   href?: string;
+  /** Sentence-case label for the "Our story" service chips. Omit to leave it out of the chips. */
+  chipLabel?: string;
+};
+
+export type StoryStat = {
+  value: string;
+  label: string;
 };
 
 export const ourStory = {
   heading: { title: 'Our', highlight: 'story' },
-  label: 'Who we are',
-  story:
+  text:
     '[2 to 3 sentences: why QAonCloud was founded, the problem it set out to solve, and what it focuses on today.]',
   promise:
     "We don't promise bug-free software. We promise to find the problems that matter, show you the evidence and help your team fix them before users see them.",
-  glance: {
-    title: 'QAonCloud at a glance',
-    /** Internal note; rendered in development only. */
-    footnote: 'Verified facts only.',
-    facts: [
-      { label: 'Founded', value: '[Year]' },
-      { label: 'Headquarters and offices', value: '[Locations]' },
-      { label: 'Team size', value: '[Number, as of month and year]' },
-      {
-        label: 'Services',
-        value:
-          'Test automation, performance testing, security testing, continuous testing, ETL testing, Salesforce testing, test data management',
-      },
-      { label: 'Industries', value: 'Media & Entertainment, Travel Tech, [others]' },
-      { label: 'Clients', value: '[Verified number or approved statement]' },
-      { label: 'Engagement models', value: '[Dedicated team, project-based, managed service]' },
-    ] satisfies Fact[],
-  },
+  // TODO: replace with verified figures. Placeholder values are hidden in production.
+  stats: [
+    { value: '[Year]', label: 'Founded' },
+    { value: '[X]+', label: 'Team members' },
+    { value: '[X]+', label: 'Clients' },
+    { value: '[X]', label: 'Offices' },
+  ] satisfies StoryStat[],
+  industries: ['Media & Entertainment', 'Travel Tech'],
+  engagementModels: ['Dedicated team', 'Project-based', 'Managed service'],
+  // Service chips come from testingExpertise.services (items with a chipLabel).
 };
 
 export const testingExpertise = {
@@ -45,6 +43,7 @@ export const testingExpertise = {
   services: [
     {
       title: 'Test Automation',
+      chipLabel: 'Test automation',
       description: 'Frameworks, suites and maintenance built in your repository.',
       href: '/test-automation-testing-services',
     },
@@ -55,32 +54,38 @@ export const testingExpertise = {
     },
     {
       title: 'Performance Testing',
+      chipLabel: 'Performance testing',
       description: 'Load, stress and endurance testing with clear reports.',
       href: '/performance-testing',
     },
     // TODO: add href when a security testing page exists.
     {
       title: 'Security Testing',
+      chipLabel: 'Security testing',
       description: 'Vulnerability assessment and penetration testing.',
     },
     // TODO: add href when a continuous testing page exists.
     {
       title: 'Continuous Testing',
+      chipLabel: 'Continuous testing',
       description: 'Test triggers, quality gates and triage in your pipeline.',
     },
     // TODO: add href when an ETL testing page exists.
     {
       title: 'ETL Testing',
+      chipLabel: 'ETL testing',
       description: 'Source-to-target validation and data quality testing.',
     },
     // TODO: add href when a Salesforce testing page exists.
     {
       title: 'Salesforce Testing',
+      chipLabel: 'Salesforce testing',
       description: 'Workflows, customizations, integrations and regression.',
     },
     // TODO: add href when a test data management page exists.
     {
       title: 'Test Data Management',
+      chipLabel: 'Test data management',
       description: 'Test data creation, masking and reusable data sets.',
     },
   ] satisfies Service[],

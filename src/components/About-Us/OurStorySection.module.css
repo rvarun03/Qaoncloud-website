@@ -3,6 +3,13 @@
   margin-top: var(--section-header-margin);
   padding-bottom: var(--padding-bottom);
   background: var(--about-surface-black);
+
+  /* Layout (design spec; no typography.css variable exists) */
+  --story-quote-max: 880px;
+  --story-quote-space: 40px;
+  --story-details-space: 24px;
+  --story-chip-gap: 10px;
+  --story-detail-gap: 12px;
 }
 
 /* Heading glow, copied from AgenticAiTestingSection .section::before */
@@ -25,52 +32,80 @@
   z-index: 1;
   max-width: var(--about-content-max);
   margin: 0 auto;
+  text-align: center;
 }
 
-.columns {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--about-fact-col);
-  align-items: start;
-  gap: var(--about-story-col-gap);
+/* ── Pull quote: editorial, no background or border ── */
+.quote {
+  max-width: var(--story-quote-max);
+  margin: 0 auto var(--story-quote-space); /* SectionHeader already spaces it from above */
+  padding: 0;
+  border: none;
+  background: none;
 }
 
-.storyColumn {
-  display: flex;
-  flex-direction: column;
-  gap: var(--about-story-stack-gap);
-  min-width: 0;
-}
-
-.kicker {
-  margin: 0;
+.quoteText {
   max-width: none;
+  margin: 0;
+  overflow: visible;
   font-family: var(--font-Inter);
-  font-size: var(--text-h5);
-  font-weight: var(--weight-semibold);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-medium);
   line-height: var(--line-normal);
-  text-transform: uppercase;
-  color: var(--about-orange) !important;
-}
-
-.storyText {
-  margin: 0;
-  max-width: none;
-  font-family: var(--font-Inter);
-  font-size: var(--text-h4);
-  font-weight: var(--weight-regular);
-  line-height: var(--line-para);
+  letter-spacing: var(--header-letter-spacing);
+  text-align: center;
   color: var(--color-white) !important;
 }
 
-/* Tablet: stack, fact card full width under the story */
-@media (max-width: 1199px) {
-  .columns {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.quoteMark {
+  font-size: var(--text-h1);
+  line-height: 0;
+  vertical-align: -0.15em;
+  color: var(--color-accent-blue);
 }
 
+/* ── Chips + details line ── */
+.details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--story-details-space);
+  margin-top: var(--story-details-space);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--story-chip-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.detailLine {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--story-detail-gap);
+  max-width: none;
+  margin: 0;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h5);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-normal);
+  color: var(--color-muted) !important;
+}
+
+/* Mobile: Industries / Engagement models on two lines */
 @media (max-width: 767px) {
-  .storyText {
-    font-size: var(--text-body-lg);
+  .detailLine {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .detailSeparator {
+    display: none;
   }
 }
