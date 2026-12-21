@@ -9,6 +9,10 @@ import PageHeader from '@/components/Common/PageHeader/PageHeader'
 import AboutDarkBand from '@/components/About-Us/AboutDarkBand'
 import OurStorySection from '@/components/About-Us/OurStorySection'
 import TestingExpertiseSection from '@/components/About-Us/TestingExpertiseSection'
+import HowWeWorkSection from '@/components/About-Us/HowWeWorkSection'
+import LeadershipSection from '@/components/About-Us/LeadershipSection'
+import CredentialsSection, { shouldShowCredentials } from '@/components/About-Us/CredentialsSection'
+import AboutCaseStudiesSection, { getVisibleCaseStudies } from '@/components/About-Us/AboutCaseStudiesSection'
 
 
 
@@ -89,6 +93,10 @@ export default function AboutPage() {
       <AboutDarkBand>
         <OurStorySection />
         <TestingExpertiseSection />
+        <HowWeWorkSection />
+        <LeadershipSection />
+        {shouldShowCredentials() && <CredentialsSection />}
+        {getVisibleCaseStudies().length > 0 && <AboutCaseStudiesSection />}
       </AboutDarkBand>
       {/* <header className={classes.headerSection}>
         <div className={classes.logoWrapper}>

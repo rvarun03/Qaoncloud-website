@@ -1,0 +1,19 @@
+/* Header-background surface (same as PageHeader .headerSection and the
+   "Our story" promise callout): --color-blue-linear-grad + the speckle layer
+   from AboutTheme.module.css. */
+.header {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-blue-linear-grad);
+}
+
+.header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--about-header-noise);
+  background-repeat: repeat;
+  opacity: var(--about-header-noise-opacity);
+  mix-blend-mode: screen;
+}

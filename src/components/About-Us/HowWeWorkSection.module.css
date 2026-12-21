@@ -1,0 +1,96 @@
+.section {
+  position: relative;
+  margin-top: var(--section-header-margin);
+  padding-bottom: var(--padding-bottom);
+  background: var(--about-surface-black);
+
+  /* Layout (design spec; no typography.css variable exists) */
+  --hww-card-pad-y: 32px;
+  --hww-card-pad-x: 28px;
+  --hww-card-gap: 14px;
+}
+
+/* Heading glow, copied from AgenticAiTestingSection .section::before */
+.section::before {
+  content: "";
+  position: absolute;
+  top: -23%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1200px;
+  height: 500px;
+  background: var(--about-glow);
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(80px);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--about-content-max);
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: var(--about-grid-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Background comes from AboutSurfaces .header */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hww-card-gap);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: var(--hww-card-pad-y) var(--hww-card-pad-x);
+  border: 1px solid var(--about-divider);
+  border-radius: var(--about-card-radius);
+}
+
+.icon {
+  display: flex;
+  color: var(--color-accent-blue);
+  line-height: 1;
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-semibold);
+  line-height: var(--line-tight);
+  letter-spacing: var(--header-letter-spacing);
+  color: var(--color-white);
+}
+
+.cardDescription {
+  margin: 0;
+  max-width: none;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h5);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-normal);
+  color: var(--color-muted) !important;
+}
+
+/* Tablet: 2 columns */
+@media (max-width: 1199px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile: 1 column */
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
