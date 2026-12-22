@@ -257,16 +257,15 @@ export default function page() {
           <div className={classes.homeHeroBg}>
             <IndustryPageHeader
               tag="Regression Testing Services | QAonCloud"
-              title="New code ships. Old features don't break."
+              title="Ship updates without breaking what already works."
               description={
                 <>
-                  Every release is a risk. New code can quietly break what was already working — and your users will find it before your team does. Our AI-powered regression testing identifies exactly what's at risk with every change and tests it before anything reaches production.
+                  A small fix in one place can quietly break a feature somewhere else, and your users may notice before your team does. QAonCloud's regression testing services use AI to trace what each code change affects, then prioritize the tests that matter most. Engineers review the results, so you know what's at risk before you release.
                   <span className={classes.brightBadges}>
-                    ✅ No bloated test suites.     ✅ No guesswork.  ✅ Just the right tests, every time.
+                    ✅ Focused tests. ✅ Clear risks.  ✅ More confident releases.
                   </span>
                 </>
                 
-
               }
               imageSrc="/Images/RegressionTesting/RegressionTesting.png"
               imageAlt="FinTech Card"

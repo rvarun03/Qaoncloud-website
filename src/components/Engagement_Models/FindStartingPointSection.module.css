@@ -1,0 +1,195 @@
+.section {
+  position: relative;
+  margin-top: var(--section-header-margin);
+  padding-bottom: var(--padding-bottom);
+  background: var(--about-surface-black);
+  scroll-margin-top: var(--section-header-margin);
+
+  /* Layout (design spec; no typography.css variable exists) */
+  --fsp-grid-gap: 20px;
+  --fsp-card-pad: 28px;
+  --fsp-card-gap: 16px;
+  --fsp-arrow-gap: 10px;
+  --fsp-banner-space: 28px;
+  --fsp-banner-pad-y: 28px;
+  --fsp-banner-pad-x: 36px;
+  --fsp-banner-gap: 32px;
+  --fsp-banner-text-max: 860px;
+  --fsp-hover-lift: -2px;
+  --fsp-hover-border: rgba(255, 255, 255, 0.2);
+}
+
+/* Heading glow, same as the other Engagement / About sections */
+.section::before {
+  content: "";
+  position: absolute;
+  top: -23%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1200px;
+  height: 500px;
+  background: var(--about-glow);
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(80px);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--about-content-max);
+  margin: 0 auto;
+}
+
+/* Flex-wrap grid: rows stay equal height, and a short last row is centered */
+.grid {
+  --fsp-cols: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: var(--fsp-grid-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Surface comes from AboutTheme .cardBlack */
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--fsp-card-gap);
+  flex: 0 0 calc((100% - (var(--fsp-cols) - 1) * var(--fsp-grid-gap)) / var(--fsp-cols));
+  padding: var(--fsp-card-pad);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(var(--fsp-hover-lift));
+  border-color: var(--fsp-hover-border);
+}
+
+.quote {
+  margin: 0;
+  max-width: none;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-semibold);
+  line-height: var(--line-tight);
+  letter-spacing: var(--header-letter-spacing);
+  color: var(--color-white) !important;
+}
+
+.answer {
+  display: flex;
+  align-items: baseline;
+  gap: var(--fsp-arrow-gap);
+  margin: 0;
+  max-width: none;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h5);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-normal);
+  color: var(--color-muted) !important;
+}
+
+.arrow {
+  flex-shrink: 0;
+  color: var(--color-muted);
+  transition: color 0.2s ease;
+}
+
+.card:hover .arrow {
+  color: var(--color-accent-blue);
+}
+
+.model {
+  font-weight: var(--weight-semibold);
+  color: var(--color-accent-blue);
+  text-decoration: none;
+}
+
+.model:hover {
+  text-decoration: underline;
+}
+
+/* ── Banner (header background, from AboutSurfaces .header) ── */
+.blue {
+  border: 1px solid var(--about-divider);
+  border-radius: var(--about-card-radius);
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fsp-banner-gap);
+  margin-top: var(--fsp-banner-space);
+  padding: var(--fsp-banner-pad-y) var(--fsp-banner-pad-x);
+}
+
+.bannerText {
+  position: relative;
+  z-index: 1; /* above the header speckle layer */
+  margin: 0;
+  max-width: var(--fsp-banner-text-max);
+  font-family: var(--font-Inter);
+  font-size: var(--text-body-lg);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-normal);
+  color: var(--color-muted) !important;
+}
+
+.bannerLead {
+  font-weight: var(--weight-bold);
+  color: var(--color-white);
+}
+
+.bannerButton {
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+/* Existing focus style (About sections / BlogCard) */
+.focusable:focus-visible {
+  outline: 2px solid var(--color-accent-blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .arrow {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}
+
+/* Tablet: 2 columns, banner stacks */
+@media (max-width: 1199px) {
+  .grid {
+    --fsp-cols: 2;
+  }
+
+  .banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Mobile: 1 column */
+@media (max-width: 767px) {
+  .section {
+    --fsp-card-pad: 24px;
+    --fsp-banner-pad-y: 24px;
+    --fsp-banner-pad-x: 24px;
+  }
+
+  .grid {
+    --fsp-cols: 1;
+  }
+}

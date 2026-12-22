@@ -1,0 +1,132 @@
+/* Not a new section: it continues "What stays the same" (StepSection),
+   which ends with margin-bottom var(--padding-bottom) = 64px. */
+.block {
+  position: relative;
+  margin-top: var(--cb-top-pull);
+  padding-bottom: var(--padding-bottom);
+  background: var(--about-surface-black);
+
+  /* Layout (design spec; no typography.css variable exists) */
+  --cb-top-pull: -8px;          /* 64px gap above - 8px = ~56px visible gap */
+  --cb-pad-y: 36px;
+  --cb-pad-x: 40px;
+  --cb-title-col: 320px;
+  --cb-col-gap: 40px;
+  --cb-list-row-gap: 16px;
+  --cb-list-col-gap: 32px;
+  --cb-icon-size: 20px;
+  --cb-icon-gap: 12px;
+  --cb-services-space: 28px;
+  --cb-steps-max: 1400px;       /* StepsSection.module.css .wrapper max-width */
+}
+
+.inner {
+  /* Same box as the steps above, so the card lines up with their outer edges */
+  max-width: var(--cb-steps-max);
+  margin: 0 auto;
+}
+
+/* Background comes from AboutSurfaces .header (header background + speckle) */
+.card {
+  display: grid;
+  grid-template-columns: var(--cb-title-col) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--cb-col-gap);
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--cb-pad-y) var(--cb-pad-x);
+  border: 1px solid var(--about-divider);
+  border-radius: var(--about-card-radius);
+}
+
+.title,
+.list {
+  position: relative;
+  z-index: 1; /* above the header speckle layer */
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
+  line-height: var(--line-tight);
+  letter-spacing: var(--header-letter-spacing);
+  color: var(--color-white);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--cb-list-row-gap) var(--cb-list-col-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cb-icon-gap);
+  font-family: var(--font-Inter);
+  font-size: var(--text-h5);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-normal);
+  color: var(--color-white);
+}
+
+.icon {
+  flex-shrink: 0;
+  width: var(--cb-icon-size);
+  height: var(--cb-icon-size);
+  margin-top: 0.15em;
+  color: var(--color-accent-blue);
+}
+
+/* Services line */
+.services {
+  margin: var(--cb-services-space) auto 0;
+  max-width: none;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h5);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-normal);
+  text-align: center;
+  color: var(--color-muted) !important;
+}
+
+.serviceLink {
+  color: var(--color-accent-blue);
+  text-decoration: none;
+}
+
+.serviceLink:hover {
+  text-decoration: underline;
+}
+
+/* Existing focus style (About sections / BlogCard) */
+.focusable:focus-visible {
+  outline: 2px solid var(--color-accent-blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Tablet: title above the list, list stays 2 columns */
+@media (max-width: 1023px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    --cb-col-gap: 24px;
+  }
+}
+
+/* Mobile: 1-column list */
+@media (max-width: 767px) {
+  .block {
+    --cb-pad-y: 28px;
+    --cb-pad-x: 24px;
+  }
+
+  .list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

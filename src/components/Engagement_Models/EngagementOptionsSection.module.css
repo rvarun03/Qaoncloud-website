@@ -1,0 +1,243 @@
+.section {
+  position: relative;
+  margin-top: var(--section-header-margin);
+  padding-bottom: var(--padding-bottom);
+  background: var(--about-surface-black);
+
+  /* Layout (design spec; no typography.css variable exists) */
+  --eo-card-gap: 24px;
+  --eo-card-pad-y: 36px;
+  --eo-card-pad-x: 32px;
+  --eo-card-stack-gap: 18px;
+  --eo-detail-gap: 16px;
+  --eo-strip-pad-y: 22px;
+  --eo-strip-pad-x: 32px;
+  --eo-strip-gap: 8px;
+  --eo-label-tracking: 0.04em;
+}
+
+/* Heading glow, copied from AgenticAiTestingSection .section::before (same as About sections) */
+.section::before {
+  content: "";
+  position: absolute;
+  top: -23%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1200px;
+  height: 500px;
+  background: var(--about-glow);
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(80px);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--about-content-max);
+  margin: 0 auto;
+}
+
+/* ── Model cards ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: var(--eo-card-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Surface (black / blue) comes from AboutTheme .cardBlack or AboutSurfaces .header */
+.card {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Blue card: header background + the About blue-card border and radius */
+.cardBlue {
+  border: 1px solid var(--about-divider);
+  border-radius: var(--about-card-radius);
+}
+
+.cardBody {
+  position: relative;
+  z-index: 1; /* above the header speckle layer */
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--eo-card-stack-gap);
+  padding: var(--eo-card-pad-y) var(--eo-card-pad-x);
+}
+
+.label {
+  margin: 0;
+  max-width: none;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h5);
+  font-weight: var(--weight-semibold);
+  line-height: var(--line-normal);
+  letter-spacing: var(--eo-label-tracking);
+  text-transform: uppercase;
+  color: var(--about-orange) !important;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
+  line-height: var(--line-tight);
+  letter-spacing: var(--header-letter-spacing);
+  color: var(--color-white);
+}
+
+.tagline {
+  margin: 0;
+  max-width: none;
+  font-family: var(--font-Inter);
+  font-size: var(--text-body-lg);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-normal);
+  color: var(--color-muted) !important;
+}
+
+.rule {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--about-divider);
+}
+
+/* Fills the remaining height so the buttons line up across cards */
+.details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--eo-detail-gap);
+  margin: 0;
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+}
+
+.term {
+  font-family: var(--font-Inter);
+  font-size: var(--text-h5);
+  font-weight: var(--weight-semibold);
+  line-height: var(--line-normal);
+  letter-spacing: var(--eo-label-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent-blue);
+}
+
+.value {
+  margin: 0;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h5);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-normal);
+  color: var(--color-white);
+}
+
+.action {
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* ── Managed QA strip ── */
+.strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--eo-card-gap);
+  margin-top: var(--eo-card-gap);
+  padding: var(--eo-strip-pad-y) var(--eo-strip-pad-x);
+}
+
+.stripText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--eo-strip-gap);
+  min-width: 0;
+}
+
+.stripTitle {
+  margin: 0;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-semibold);
+  line-height: var(--line-tight);
+  letter-spacing: var(--header-letter-spacing);
+  color: var(--color-white);
+}
+
+.stripDescription {
+  margin: 0;
+  max-width: none;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h5);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-normal);
+  color: var(--color-muted) !important;
+}
+
+.stripLink {
+  flex-shrink: 0;
+  font-family: var(--font-Inter);
+  font-size: var(--text-h5);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-normal);
+  color: var(--color-accent-blue);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.stripLink:hover {
+  text-decoration: underline;
+}
+
+/* Existing focus style (About sections / BlogCard) */
+.focusable:focus-visible {
+  outline: 2px solid var(--color-accent-blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── Tablet: Dedicated card first and full width, other two side by side ── */
+@media (max-width: 1199px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .featured {
+    order: -1;
+    grid-column: 1 / -1;
+  }
+}
+
+/* ── Mobile: 1 column, Dedicated first, strip stacks ── */
+@media (max-width: 767px) {
+  .section {
+    --eo-card-pad-y: 28px;
+    --eo-card-pad-x: 24px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .strip {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stripLink {
+    white-space: normal;
+  }
+}
