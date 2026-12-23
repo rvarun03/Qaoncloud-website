@@ -34,10 +34,12 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [showIndustries, setShowIndustries] = useState(false);
   const [showServices, setShowServices] = useState(false);
+  const [showHowWeWork, setShowHowWeWork] = useState(false);
   const [activeServiceGroup, setActiveServiceGroup] = useState<string | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const industriesRef = useRef<HTMLDivElement>(null);
   const servicesRef = useRef<HTMLDivElement>(null);
+  const howWeWorkRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 1024);
@@ -50,10 +52,12 @@ const Navbar = () => {
     const handleClickOutside = (event: MouseEvent) => {
       const clickedOutsideIndustries = !industriesRef.current?.contains(event.target as Node);
       const clickedOutsideServices = !servicesRef.current?.contains(event.target as Node);
+      const clickedOutsideHowWeWork = !howWeWorkRef.current?.contains(event.target as Node);
 
-      if (clickedOutsideIndustries && clickedOutsideServices) {
+      if (clickedOutsideIndustries && clickedOutsideServices && clickedOutsideHowWeWork) {
         setShowIndustries(false);
         setShowServices(false);
+        setShowHowWeWork(false);
       }
     };
 
@@ -62,6 +66,7 @@ const Navbar = () => {
         setIsOpen(false);
         setShowIndustries(false);
         setShowServices(false);
+        setShowHowWeWork(false);
         document.body.classList.remove('menu-open');
       }
     };
@@ -88,19 +93,16 @@ const Navbar = () => {
     if (!newIsOpen) {
       setShowIndustries(false);
       setShowServices(false);
+      setShowHowWeWork(false);
     }
   };
 
-  const toggleDropdown = (e: React.MouseEvent, dropdown: 'industries' | 'services') => {
+  const toggleDropdown = (e: React.MouseEvent, dropdown: 'industries' | 'services' | 'howWeWork') => {
     if (isMobile) {
       e.preventDefault();
-      if (dropdown === 'industries') {
-        setShowIndustries(!showIndustries);
-        setShowServices(false);
-      } else {
-        setShowServices(!showServices);
-        setShowIndustries(false);
-      }
+      setShowIndustries(dropdown === 'industries' ? !showIndustries : false);
+      setShowServices(dropdown === 'services' ? !showServices : false);
+      setShowHowWeWork(dropdown === 'howWeWork' ? !showHowWeWork : false);
     }
   };
 
@@ -112,6 +114,7 @@ const Navbar = () => {
     setIsOpen(false);
     setShowIndustries(false);
     setShowServices(false);
+    setShowHowWeWork(false);
   };
 
   return (
@@ -212,9 +215,35 @@ const Navbar = () => {
                   
                 </div>
               </div>
-              <Link href="/How-we-work" className={styles.navLink} onClick={closeMenu}>
-               HOW WE WORK
-              </Link>
+              <div
+                className={styles.industriesDropdown}
+                ref={howWeWorkRef}
+                onMouseEnter={() => !isMobile && setShowHowWeWork(true)}
+                onMouseLeave={() => !isMobile && setShowHowWeWork(false)}
+              >
+                <button
+                  className={styles.industriesButton}
+                  onClick={(event) => toggleDropdown(event, 'howWeWork')}
+                  aria-expanded={showHowWeWork}
+                >
+                  HOW WE WORK
+                  <span className={styles.chevron}>
+                    {showHowWeWork ? <FiChevronUp size={16} /> : <FiChevronDown size={16} />}
+                  </span>
+                </button>
+
+                <div className={`${styles.industriesMenu} ${showHowWeWork ? styles.show : ''}`}>
+                  <Link href="/How-we-work" className={styles.industryLink} onClick={closeMenu}>
+                    How We Work
+                  </Link>
+                  <Link href="/Engagement_Models" className={styles.industryLink} onClick={closeMenu}>
+                    Engagement Models
+                  </Link>
+                  <Link href="/About-us" className={styles.industryLink} onClick={closeMenu}>
+                    About QAonCloud
+                  </Link>
+                </div>
+              </div>
               <Link href="/Clients" className={styles.navLink} onClick={closeMenu}>
                 CLIENTS
               </Link>
