@@ -4,16 +4,16 @@ import Chip from '@/components/Common/Chip/Chip';
 import { ContentWrapper } from '@/components/Common/ContentWrapper/ContentWrapper';
 import SectionHeader from '@/components/Common/SectionHeader/SectionHeader';
 import { team, type Leader } from './content/about';
-import { canRender, isDev } from './placeholders';
+import { canRender, isDev, showPlaceholders } from './placeholders';
 import theme from './AboutTheme.module.css';
 import surfaces from './AboutSurfaces.module.css';
 import styles from './LeadershipSection.module.css';
 
-/** Production: approved leaders only. Development: unapproved leaders preview too, with a warning. */
+/** Unapproved leaders render in development, and in production while showPlaceholders is true. */
 function isVisibleLeader(leader: Leader): boolean {
   if (!leader.approved) {
-    if (!isDev) return false;
-    console.warn(`[About-us] Leader "${leader.name}" is not approved (hidden in production)`);
+    if (!isDev && !showPlaceholders) return false;
+    if (isDev) console.warn(`[About-us] Leader "${leader.name}" is not approved (hidden in production when showPlaceholders is false)`);
   }
   return canRender(leader.name, 'leader name') && canRender(leader.title, 'leader title');
 }
